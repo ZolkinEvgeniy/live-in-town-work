@@ -44,13 +44,7 @@
 | Нина | Right. I checked in the cupboard and under the table. Then I called the officer. | Да. Я проверила шкаф и заглянула под стол. Потом позвонила в участок. |
 | Алекс | Did you find out where the bell came from? | Ты выяснила, откуда взялся колокольчик? |
 | Нина | Three people told me three different stories. So that line is still empty. | Три человека рассказали мне три разные истории. Так что эта строка пока пустая. |
-
-Вывести одну завершающую реплику Алекса по состоянию 03:
-
-| Условие | English | Перевод |
-|---|---|---|
-| Разговор с Леной впереди | I’ll ask Lena what she heard. | Спрошу Лену, что она слышала. |
-| Разговор с Леной закончен | Lena heard a bell this morning. This piece was already out yesterday. | Лена слышала звон сегодня утром. А деталь вынули ещё вчера. |
+| Алекс | So the clapper was already out yesterday. Thanks, Nina. | Значит, язычок вынули ещё вчера. Спасибо, Нина. |
 
 ## 03. Что слышала Лена
 
@@ -72,7 +66,7 @@
 
 ## 03S. Два звонка Софи
 
-**Сцена:** Веломастерская. **Собеседник:** Софи. По желанию игрока после Лены. Подтверждает источник звона и влияет на одну реплику в участке.
+**Сцена:** Веломастерская. **Собеседник:** Софи. По желанию игрока после Лены. Подтверждает источник звона.
 
 | Кто | English | Перевод |
 |---|---|---|
@@ -120,10 +114,7 @@
 
 **Полицейский:** *And the two rings?* — А два звонка?
 
-| Условие | Ответ Алекса | Перевод |
-|---|---|---|
-| 03S закончен | Sophie told me she rang her bike bell twice. | Софи сказала, что позвонила в велосипедный звонок два раза. |
-| 03S впереди или пропущен | It may have been Sophie’s bike bell. | Возможно, это был велосипедный звонок Софи. |
+**Алекс:** *Lena says Sophie always rings her bike bell twice.* — Лена говорит, что Софи всегда звонит в велосипедный звонок дважды.
 
 **Полицейский:** *Good. Ask George about the box. Tell me what he says.* — Хорошо. Спроси Джорджа про ящик. Потом расскажи, что он ответил.
 
@@ -158,7 +149,7 @@
 | Нина | I even looked in a cupboard full of footballs. | Я даже заглянула в шкаф, полный футбольных мячей. |
 | Джордж | I can help with your label, if you still want the bell. | Я могу помочь с подписью, если колокольчик тебе ещё нужен. |
 | Нина | I do. Where did it come from? | Нужен. Откуда он взялся? |
-| Джордж | From the station. My dad gave it to the school. He could hear it from our kitchen when the window was open. | С вокзала. Мой отец отдал его школе. Когда окно было открыто, он слышал звон из нашей кухни. |
+| Джордж | From the station. My dad lent it to the school. He could hear it from our kitchen when the window was open. | С вокзала. Мой отец одолжил его школе. Когда окно было открыто, он слышал звон из нашей кухни. |
 | Нина | Can I put that part on the label too? | Можно я и это добавлю в подпись? |
 | Джордж | Please do. He used to say, “That’s my bell. The children can go home now.” | Конечно. Он обычно говорил: «Это мой колокольчик. Теперь дети могут идти домой». |
 | Нина | I’ll call the officer and tell him we have the bell. Thanks, Alex. | Я позвоню полицейскому и скажу, что колокольчик у нас. Спасибо, Алекс. |
@@ -170,7 +161,7 @@
 | Кто | English | Перевод |
 |---|---|---|
 | Полицейский | Nina called. The bell is back. Is it going to be in the exhibition? | Нина позвонила. Колокольчик вернули. Он будет на выставке? |
-| Алекс | Yes. George told her its story. It used to be here at the station. | Да. Джордж рассказал ей его историю. Раньше он был на вокзале. |
+| Алекс | Yes. George told her its story. It used to be at the station. | Да. Джордж рассказал ей его историю. Раньше он был на вокзале. |
 | Полицейский | All right. I’ll go and see it. | Хорошо. Загляну посмотреть. |
 
 ## 09. Фотография для выставки
