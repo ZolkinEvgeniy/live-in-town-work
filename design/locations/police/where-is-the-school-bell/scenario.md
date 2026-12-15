@@ -151,8 +151,10 @@
 | Нина | I do. Where did it come from? | Нужен. Откуда он взялся? |
 | Джордж | From the station. My dad lent it to the school. He could hear it from our kitchen when the window was open. | С вокзала. Мой отец одолжил его школе. Когда окно было открыто, он слышал звон из нашей кухни. |
 | Нина | Can I put that part on the label too? | Можно я и это добавлю в подпись? |
-| Джордж | Please do. He used to say, “That’s my bell. The children can go home now.” | Конечно. Он обычно говорил: «Это мой колокольчик. Теперь дети могут идти домой». |
-| Нина | I’ll call the officer and tell him we have the bell. Thanks, Alex. | Я позвоню полицейскому и скажу, что колокольчик у нас. Спасибо, Алекс. |
+| Джордж | Please do. He used to say, “That’s my bell. The children can go home now.” The school said we can show it here. | Конечно. Он обычно говорил: «Это мой колокольчик. Теперь дети могут идти домой». В школе разрешили выставить его здесь. |
+| Нина | Great. I’ll put it on one of the stands. I’ll call the officer and tell him we have the bell. Thanks, Alex. | Отлично. Поставлю его на одну из выставочных тумб. Я позвоню полицейскому и скажу, что колокольчик у нас. Спасибо, Алекс. |
+
+Завершение задания 83 служит условием показа колокольчика в [выставочном зале](../../../library/town-exhibition.md).
 
 ## 08. Дело закрыто
 
@@ -160,8 +162,8 @@
 
 | Кто | English | Перевод |
 |---|---|---|
-| Полицейский | Nina called. The bell is back. Is it going to be in the exhibition? | Нина позвонила. Колокольчик вернули. Он будет на выставке? |
-| Алекс | Yes. George told her its story. It used to be at the station. | Да. Джордж рассказал ей его историю. Раньше он был на вокзале. |
+| Полицейский | Nina called. Is the bell on display now? | Нина позвонила. Колокольчик уже выставили? |
+| Алекс | Yes, it’s on display at the library. George told her its story. It used to be at the station. | Да, он на выставке в библиотеке. Джордж рассказал ей его историю. Раньше он был на вокзале. |
 | Полицейский | All right. I’ll go and see it. | Хорошо. Загляну посмотреть. |
 
 ## 09. Фотография для выставки
@@ -172,4 +174,6 @@
 |---|---|---|
 | Нина | Mia took the photo. George showed her the door where his dad used to stand. | Мия сделала снимок. Джордж показал ей дверь, у которой стоял его отец. |
 | Алекс | What did you write under it? | Что ты написала под снимком? |
-| Нина | First it called people to the train. Then it called children to class. | Сначала он звал людей к поезду. Потом звал детей на урок. |
+| Нина | First it called people to the train. Then it called children to class. Mia left us a print. I’ll put it next to the bell. | Сначала он звал людей к поезду. Потом звал детей на урок. Мия оставила нам отпечаток. Поставлю его рядом с колокольчиком. |
+
+Завершение задания 85 добавляет отпечаток на наклонную плоскость тумбы с колокольчиком. Визит в участок после возврата колокольчика остаётся необязательным.

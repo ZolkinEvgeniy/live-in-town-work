@@ -230,7 +230,7 @@
 **Рут:** The flowers are lovely. And the little bird is still there. — Какие красивые цветы. А маленькая птица всё ещё там.  
 **Алекс:** You remember the bird? — Вы помните птицу?  
 **Рут:** Of course. I looked at it while I waited for my mother to answer. — Конечно. Я смотрела на неё, пока ждала, когда мама ответит.  
-**Алекс:** Can Nina use your photo for her project? — Нина может использовать ваше фото для своей работы?  
+**Алекс:** Can Nina and Mia show these photos at the library? — Нина и Мия могут показать эти фотографии в библиотеке?\
 **Рут:** Of course. Can I have a copy of both pictures? — Конечно. Можно мне по копии каждой фотографии?  
 **Алекс:** I'm sure Mia can help with that. — Уверен, Мия сможет помочь.  
 **Рут:** Thank you, Alex. You've made my day. — Спасибо, Алекс. Ты меня очень порадовал.
@@ -252,10 +252,10 @@
 | Just stay away from phone booths. / Только держись подальше от телефонных будок. | I think I'm safe. They're all gone. / Думаю, я в безопасности. Их больше нет. |
 
 **Нина:** I want to find more stories like this one. Old photos, real people, their memories. — Хочу найти ещё такие истории. Старые фото, реальные люди, их воспоминания.  
-**Алекс:** The library could show them to everyone. — Библиотека могла бы показать их всем.  
-**Нина:** I could put the photos next to the map. One story for each place. — Я могла бы разместить фото рядом с картой. По истории для каждого места.  
-**Нина:** But first I need to talk to Ruth. — Но сначала мне нужно поговорить с Рут.  
-**Алекс:** She's in the next room. — Она в соседней комнате.  
-**Нина:** Very funny, Alex. — Очень смешно, Алекс.
+**Алекс:** Ruth said you can show both photos here. — Рут разрешила показать здесь оба снимка.\
+**Нина:** Mia and I can put the photos next to the map. One story for each place. — Мы с Мией можем повесить снимки рядом с картой. По истории для каждого места.\
+**Нина:** Ruth said we could use the room next door. Mia printed both photos. — Рут разрешила нам занять соседний зал. Мия напечатала оба снимка.\
+**Алекс:** Can I see them now? — Уже можно посмотреть?\
+**Нина:** Yes. Come and see what Mia and I put up. — Да. Заходи посмотреть, что мы с Мией повесили.
 
-Завершить сюжет после эпилога. Нина сможет сама предложить выставку библиотеке позже.
+Последняя реплика завершает эпилог (75). Это условие обоих входов на [выставку Нины и Мии](../town-exhibition.md) и показа первой пары снимков.

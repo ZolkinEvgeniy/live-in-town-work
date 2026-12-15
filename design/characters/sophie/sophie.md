@@ -30,20 +30,20 @@
 
 ### 2. Чьё имя на афише?
 
-Нина придумала выставку о городе и проверила материалы, а Мия дала несколько фотографий. На пробной афише крупно стоит имя ведущего открытия, Нину указали как помощницу, имени Мии нет. Софи готова сразу поднять вопрос на встрече, но Нина хочет сначала сама поговорить с организатором.
+Нина и Мия уже открыли выставку. На афише в зале стоят оба имени. Софи видит пробный макет объявления для района. В нём указана только Нина, а у фотографии Мии нет подписи. Софи хочет попросить переделать макет, а Нина предлагает сначала сверить его с Мией.
 
-Игрок спрашивает Нину и Мию, как подписать их работу, и уточняет, какой снимок Мия оставляет для конкурсного альбома. Затем собирает подписи из готовых фраз и относит исправленный макет в библиотеку. На открытии Нина сама представляет выставку. Афиша с именами остаётся в библиотеке.
+Алекс спрашивает обеих, как подписать выставку, и уточняет у Мии, какой снимок она оставляет для конкурсного альбома. Затем собирает подписи из готовых фраз и относит Рут исправленный макет. Рут использует его для объявления. Поручение доступно после разговора «Фотография для выставки» (85), когда готов снимок Джорджа.
 
 **Английский A1–A2** — вопросы о предпочтениях, имена и подписи, просьбы.
 
-> **Sophie:** Nina planned the exhibition. Why does the poster say “assistant”?  
-> **Alex:** Do you want me to talk to her?  
-> **Sophie:** Yes. Ask her what she wants on the poster.
+> **Sophie:** Nina and Mia made the exhibition. Why is Mia’s name missing?\
+> **Alex:** Shall I ask Nina and Mia?\
+> **Sophie:** Yes. Ask them how they want to sign it.
 
-> **Alex:** What should I write under your name?  
-> **Nina:** “Exhibition by Nina.” Can you make it easy to read?  
-> **Alex:** Sure. Do you want to speak at the opening?  
-> **Nina:** I do. Can you sit in the front row?
+> **Alex:** What should I write on the poster?\
+> **Nina:** “An exhibition by Nina and Mia.” Can you ask Mia which photo we can use?\
+> **Mia:** Use my photo of George. I’m keeping the other one for my album. Can you put my name under the photo?\
+> **Ruth:** Thank you. I’ll put this up by the entrance.
 
 ### 3. Мастерская на карте
 
