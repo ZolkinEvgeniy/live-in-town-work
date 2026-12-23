@@ -1,0 +1,52 @@
+{
+  "exerciseId": "word-dictation",
+  "description": "Контрольные примеры № 10. Идентификаторы тестовых записей обозначают входные условия. Аудиофайлы в этот набор не входят. Ссылки на квест и реплики проверяются по content/town.json.",
+  "records": [
+    {"id":"cinnamon","meaningId":"cinnamon.spice","audioId":"dict.cinnamon","en":"cinnamon","ru":"корица","source":{"questId":42,"nodeId":136,"answerId":56}},
+    {"id":"ground","meaningId":"ground-cinnamon.spice","audioId":"dict.ground-cinnamon","en":"ground cinnamon","ru":"молотая корица","source":{"questId":42,"nodeId":137}},
+    {"id":"sun","meaningId":"sun.star","audioId":"dict.sun","en":"sun","ru":"солнце","homophones":[{"en":"son","ru":"сын"}]},
+    {"id":"colour","meaningId":"colour.hue","audioId":"dict.colour","en":"colour","ru":"цвет","spellings":["color"]},
+    {"id":"book","meaningId":"book.reserve","audioId":"dict.book","en":"book","ru":"забронировать","synonyms":["reserve"]},
+    {"id":"apples","meaningId":"apple.fruit","audioId":"dict.apples","en":"apples","ru":"яблоки"},
+    {"id":"negative","meaningId":"dont.negative","audioId":"dict.dont","en":"don't","ru":"не делай"},
+    {"id":"hyphens","meaningId":"mother-in-law.relation","audioId":"dict.mother-in-law","en":"mother-in-law","ru":"тёща"},
+    {"id":"no-audio","meaningId":"honey.food","audioId":null,"en":"honey","ru":"мёд"}
+  ],
+  "cases": [
+    {"id":"answer-1","record":"cinnamon","input":"cinnamon","expected":"success"},
+    {"id":"answer-2","record":"cinnamon","input":"CINNAMON!","expected":"success"},
+    {"id":"answer-3","record":"cinnamon","input":"cinamon","expected":"incorrect"},
+    {"id":"answer-4","record":"cinnamon","input":"cinnammon","expected":"incorrect"},
+    {"id":"answer-5","record":"cinnamon","input":"cinnemon","expected":"incorrect"},
+    {"id":"answer-6","record":"cinnamon","input":"cinnmaon","expected":"incorrect"},
+    {"id":"answer-7","record":"ground","input":"  Ground   CINNAMON!  ","expected":"success"},
+    {"id":"answer-8","record":"ground","input":"groundcinnamon","expected":"incorrect"},
+    {"id":"answer-9","record":"ground","input":"gro und cinnamon","expected":"incorrect"},
+    {"id":"answer-10","record":"ground","input":"cinnamon","expected":"incorrect"},
+    {"id":"answer-11","record":"ground","input":"ground cinnemon","expected":"incorrect"},
+    {"id":"answer-12","record":"ground","input":"  !?  ","expected":"blocked"},
+    {"id":"answer-13","record":"ground","input":"","expected":"blocked"},
+    {"id":"answer-14","record":"sun","input":"son","expected":"homophone"},
+    {"id":"answer-15","record":"sun","input":"SUN","expected":"success"},
+    {"id":"answer-16","record":"colour","input":"color","expected":"spelling"},
+    {"id":"answer-17","record":"colour","input":"colour","expected":"success"},
+    {"id":"answer-18","record":"book","input":"reserve","expected":"incorrect"},
+    {"id":"answer-19","record":"book","input":"book","expected":"success"},
+    {"id":"answer-20","record":"apples","input":"apple","expected":"incorrect"},
+    {"id":"answer-21","record":"negative","input":"DON’T","expected":"success"},
+    {"id":"answer-22","record":"negative","input":"dont","expected":"success"},
+    {"id":"answer-23","record":"negative","input":"do not","expected":"incorrect"},
+    {"id":"answer-24","record":"hyphens","input":"mother-in law","expected":"success"},
+    {"id":"answer-25","record":"hyphens","input":"motherinlaw","expected":"success"},
+    {"id":"answer-26","record":"hyphens","input":"mother in law","expected":"success"},
+    {"id":"answer-27","record":"no-audio","input":null,"expected":"excluded"}
+  ],
+  "sequences": [
+    {"id":"neutral-between-failures","record":"sun","steps":["play","input:sunx","check","nextSession","play","input:son","check","nextSession","play","dontKnow"],"history":["incorrect","homophone","revealed"],"progress":["unchanged","unchanged","decrease"],"failures":0},
+    {"id":"accepted-spelling","record":"colour","steps":["play","dontKnow","nextSession","play","input:color","check"],"history":["revealed","spelling"],"progress":["unchanged","unchanged"],"failures":1},
+    {"id":"resume-once","record":"ground","steps":["play","input:ground cin","restart","play","assertDraft:ground cin","input:ground cinnamon","replay","check","restart","assertResult:success","next"],"history":["success"],"progress":["increase"],"failures":0},
+    {"id":"success-resets","record":"cinnamon","steps":["play","dontKnow","nextSession","play","input:cinamon","input:cinnamon","check","nextSession","play","input:cinnmonn","check"],"history":["revealed","success","incorrect"],"progress":["unchanged","increase","unchanged"],"failures":1},
+    {"id":"technical-skip","record":"ground","steps":["play","dontKnow","nextSession","audioError","skip"],"history":["revealed"],"progress":["unchanged"],"failures":1},
+    {"id":"retry-audio","record":"ground","steps":["audioError","retry","play","input:ground cinnamon","check"],"history":["success"],"progress":["increase"],"failures":0}
+  ]
+}

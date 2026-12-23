@@ -1,0 +1,208 @@
+{
+  "exerciseId": "listening-reconstruction",
+  "description": "Контрольные примеры для упражнения № 11. Источник реплик — content/town.json. Идентификаторы учебных записей обозначают условия теста. Аудиофайлы в набор не входят.",
+  "notation": "Нумерация с 1. targetWords — первое и последнее слово изучаемого фрагмента включительно. w — слово, g — смысловая часть, x — лишняя кнопка. bank фиксирует одну раскладку для проверки. blocked означает недоступное действие. Сценарии независимы, серии относятся к одному значению.",
+  "records": [
+    {
+      "id": "ask",
+      "meaningId": "cinnamon.spice",
+      "source": {
+        "questId": 42,
+        "nodeId": 136,
+        "answerId": 56
+      },
+      "audioId": "line.42.136.56",
+      "en": "Hi. Do you have any cinnamon?",
+      "ru": "Здравствуйте. У вас есть корица?",
+      "targetWords": [
+        6,
+        6
+      ],
+      "words": [
+        "hi",
+        "do",
+        "you",
+        "have",
+        "any",
+        "cinnamon"
+      ],
+      "chunks": [
+        "hi",
+        "do you have",
+        "any",
+        "cinnamon"
+      ],
+      "extras": [
+        "some",
+        "honey",
+        "sugar",
+        "want",
+        "apples",
+        "tea"
+      ]
+    },
+    {
+      "id": "choice",
+      "meaningId": "ground-cinnamon.spice",
+      "source": {
+        "questId": 42,
+        "nodeId": 137
+      },
+      "audioId": "line.42.137",
+      "en": "Yes. Ground cinnamon or cinnamon sticks?",
+      "ru": "Да. Молотая или в палочках?",
+      "targetWords": [
+        2,
+        3
+      ],
+      "words": [
+        "yes",
+        "ground",
+        "cinnamon",
+        "or",
+        "cinnamon",
+        "sticks"
+      ],
+      "chunks": [
+        "yes",
+        "ground cinnamon",
+        "or",
+        "cinnamon sticks"
+      ],
+      "extras": [
+        "whole",
+        "sugar",
+        "and",
+        "tea",
+        "pieces",
+        "powder"
+      ]
+    },
+    {
+      "id": "honey",
+      "meaningId": "honey.food",
+      "source": {
+        "questId": 42,
+        "nodeId": 138,
+        "answerId": 62
+      },
+      "audioId": "line.42.138.62",
+      "en": "Do you sell honey?",
+      "ru": "У вас есть мёд?",
+      "targetWords": [
+        4,
+        4
+      ],
+      "words": [
+        "do",
+        "you",
+        "sell",
+        "honey"
+      ],
+      "chunks": [
+        "do you",
+        "sell",
+        "honey"
+      ],
+      "extras": [
+        "buy",
+        "sugar",
+        "tea",
+        "have",
+        "apples",
+        "cinnamon"
+      ]
+    },
+    {
+      "id": "where",
+      "meaningId": "exactly.precision",
+      "source": {
+        "questId": 68,
+        "nodeId": 246,
+        "answerId": 87
+      },
+      "audioId": "line.68.246.87",
+      "en": "Where exactly was it?",
+      "ru": "Где именно она стояла?",
+      "targetWords": [
+        2,
+        2
+      ],
+      "words": [
+        "where",
+        "exactly",
+        "was",
+        "it"
+      ],
+      "chunks": [
+        "where",
+        "exactly",
+        "was it"
+      ],
+      "extras": [
+        "is",
+        "when",
+        "how",
+        "there",
+        "then",
+        "now"
+      ]
+    }
+  ],
+  "sets": [
+    {"id":"A1","record":"ask","level":1,"bank":["g3","g1","g4","g2"]},
+    {"id":"A2","record":"ask","level":2,"bank":["w3","w1","w5","w4","w2","w6"]},
+    {"id":"A3","record":"ask","level":3,"bank":["x1","w4","w6","w3","w1","w5","w2","x2"]},
+    {"id":"A4","record":"ask","level":4,"bank":["w2","w3","x1","w6","x3","w4","w1","x2","w5"]},
+    {"id":"A4max","record":"ask","level":4,"bank":["x3","w2","x1","w6","x4","w3","x2","x6","w5","x5","w4","w1"]},
+    {"id":"C2","record":"choice","level":2,"bank":["w3","w1","w4","w5","w2","w6"]},
+    {"id":"C3","record":"choice","level":3,"bank":["w4","w3","x1","w1","w5","w2","x2","w6"]},
+    {"id":"H1","record":"honey","level":1,"bank":["g3","g2","g1"]},
+    {"id":"H4","record":"honey","level":4,"bank":["w3","x2","w2","w1","x3","w4","x1","x4"]},
+    {"id":"W2","record":"where","level":2,"bank":["w4","w1","w3","w2"]}
+  ],
+  "cases": [
+    {"id":"check-1","set":"A1","selection":["g1","g2","g3","g4"],"expected":"success"},
+    {"id":"check-2","set":"A1","selection":["g1","g2","g4"],"expected":"blocked"},
+    {"id":"check-3","set":"A1","selection":["g2","g1","g3","g4"],"expected":"incorrect"},
+    {"id":"check-4","set":"A2","selection":["w1","w2","w3","w4","w5","w6"],"expected":"success"},
+    {"id":"check-5","set":"A2","selection":["w1","w3","w2","w4","w5","w6"],"expected":"incorrect"},
+    {"id":"check-6","set":"A3","selection":["w1","w2","w3","w4","w5","w6"],"expected":"success"},
+    {"id":"check-7","set":"A3","selection":["w1","w2","w3","w4","x1","w6"],"expected":"incorrect"},
+    {"id":"check-8","set":"A3","selection":["w1","w2","w3","w4","w5","x2"],"expected":"incorrect"},
+    {"id":"check-9","set":"A4","selection":[],"expected":"blocked"},
+    {"id":"check-10","set":"A4","selection":["w1"],"expected":"incorrect"},
+    {"id":"check-11","set":"A4","selection":["w1","w2","w3","w4","w5","w6"],"expected":"success"},
+    {"id":"check-12","set":"A4","selection":["w1","w2","w3","w4","w6"],"expected":"incorrect"},
+    {"id":"check-13","set":"A4","selection":["w1","w2","w3","w4","w5","w6","x1"],"expected":"incorrect"},
+    {"id":"check-14","set":"A4max","selection":["w1","w2","w3","w4","w5","w6"],"expected":"success"},
+    {"id":"check-15","set":"C2","selection":["w1","w2","w3","w4","w5","w6"],"expected":"success"},
+    {"id":"check-16","set":"C2","selection":["w1","w2","w5","w4","w3","w6"],"expected":"success"},
+    {"id":"check-17","set":"C2","selection":["w1","w2","w3","w4","w3","w6"],"expected":"blocked"},
+    {"id":"check-18","set":"C3","selection":["w1","w2","w5","w4","w3","w6"],"expected":"success"},
+    {"id":"check-19","set":"C3","selection":["w1","x1","w3","w4","w5","w6"],"expected":"incorrect"},
+    {"id":"check-20","set":"H1","selection":["g1","g2","g3"],"expected":"success"},
+    {"id":"check-21","set":"H4","selection":["w1","w2","w3","w4"],"expected":"success"},
+    {"id":"check-22","set":"H4","selection":["w1","w2","x1","w4"],"expected":"incorrect"},
+    {"id":"check-23","set":"W2","selection":["w1","w2","w3","w4"],"expected":"success"},
+    {"id":"check-24","set":"W2","selection":["w1","w3","w4","w2"],"expected":"incorrect"}
+  ],
+  "flows": [
+    {"id":"first-audio","set":"A1","steps":["interrupt","restart","play","g1","g2","g3","g4","check"],"expected":"success","results":1},
+    {"id":"undo-clear","set":"A3","steps":["play","w2","clear","w1","w2","w3","w4","x1","undo","w5","w6","check"],"expected":"success","results":1},
+    {"id":"resume","set":"C2","steps":["play","w1","w2","w5","restart","repeat","w4","w3","w6","check","restart","next"],"expected":"success","results":1},
+    {"id":"ignored-second-tap","set":"C2","steps":["play","w1","w2","w3","w4","w3","w5","w6","check"],"expected":"success","results":1},
+    {"id":"only-once","set":"W2","steps":["play","w1","w3","w4","w2","check","check","restart","next"],"expected":"incorrect","results":1},
+    {"id":"dont-know","set":"H4","steps":["play","w2","dontKnow","next"],"expected":"revealed","results":1},
+    {"id":"retry","set":"A4","steps":["play","w1","w2","repeatError","retry","w3","w4","w5","w6","check"],"expected":"success","results":1},
+    {"id":"skip","set":"A4","steps":["audioError","skip"],"expected":"technical-skip","results":0},
+    {"id":"short","set":"H4","steps":["play","w1","check"],"expected":"incorrect","results":1}
+  ],
+  "series": [
+    {"id":"series-1","start":1,"steps":["success","success","success","success","success","success","success","success"],"levels":[1,2,2,3,3,4,4,4]},
+    {"id":"series-2","start":4,"steps":["incorrect","revealed","incorrect","incorrect","revealed","incorrect","revealed","revealed"],"levels":[4,3,3,2,2,1,1,1]},
+    {"id":"series-3","start":2,"steps":["success","incorrect","success","success"],"levels":[2,2,2,3]},
+    {"id":"series-4","start":3,"steps":["incorrect","technical-skip","revealed"],"levels":[3,3,2]},
+    {"id":"series-5","start":1,"steps":["success","technical-skip","success"],"levels":[1,1,2]}
+  ]
+}
