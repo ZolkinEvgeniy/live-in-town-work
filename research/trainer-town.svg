@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="80" aria-hidden="true" focusable="false" style="pointer-events:none">
+  <defs>
+    <clipPath id="lit-left"><rect width="180" height="112"/></clipPath>
+    <clipPath id="lit-right"><rect x="180" width="180" height="112"/></clipPath>
+    <g id="lit-town-buildings">
+      <path fill="#f2d6af" d="M74 100V66H109V100M109 97V74H134V97M226 97V71H250V97M250 98V60H279V98"/>
+      <path fill="#c38964" d="M70 69L87 52H100L114 69ZM106 75L113 66H129L137 75ZM223 72L237 60 253 72ZM246 61L258 48H271L282 61Z"/>
+      <path fill="#708e7d" d="M82 75h6v9h-6ZM96 75h6v9h-6ZM115 80h4v6h-4ZM125 80h4v6h-4ZM233 78h5v9h-5ZM257 69h6v8h-6ZM268 69h5v8h-5Z"/>
+      <g stroke="#91654a" stroke-linejoin="round" stroke-width=".85">
+        <path fill="#f6dbac" d="M-5 109V35L20 12 47 35V107Z"/>
+        <path fill="#ffeac8" d="M33 107V50H77V106Z"/>
+        <path fill="#b46842" d="M-9 31L20 6 50 35 46 37 20 13 -4 36ZM28 52L38 38H68L80 52Z"/>
+        <path fill="#f0c99a" d="M273 102V45H326V106ZM319 106V26L343 8 365 25V108Z"/>
+        <path fill="#bb6645" d="M267 47L278 32H315L331 47ZM312 28L343 2 366 19 361 24 343 9 318 30Z"/>
+        <path fill="#608475" d="M8 36h7v13H8ZM24 36h7v13h-7ZM42 58h7v10h-7ZM60 58h7v10h-7ZM282 53h7v13h-7ZM300 53h7v13h-7ZM328 32h8v13h-8ZM346 32h8v13h-8Z"/>
+        <path fill="#587164" d="M39 78h32v24H39ZM284 78h13v24h-13ZM303 78h9v24h-9ZM332 104V77Q341 65 350 77V104Z"/>
+        <path fill="#fff1d2" d="M34 70H75L81 81H28ZM277 68H316L320 78H273Z"/>
+        <path fill="#cb704a" stroke="none" d="M34 70h5l-4 11h-7ZM45 70h6v11h-8ZM57 70h6l2 11h-7ZM69 70h6l6 11h-7ZM277 68h5l-3 10h-6ZM288 68h6v10h-7ZM300 68h6l2 10h-7ZM311 68h5l4 10h-6Z"/>
+      </g>
+      <path stroke="#826140" stroke-width="2.8" d="M88 101L87 67M259 103L260 60M16 111L15 58M344 108L345 65"/>
+      <g fill="#80975c">
+        <path d="M4 74Q-5 69 1 54Q-7 39 5 35Q10 19 23 34Q39 35 32 52Q40 67 22 70Z"/>
+        <path d="M83 86Q72 81 79 72Q76 59 86 55Q99 59 96 72Q103 81 91 86Z"/>
+        <path d="M253 82Q242 76 249 65Q246 52 258 45Q271 47 270 62Q282 76 266 82Z"/>
+        <path d="M340 79Q321 81 326 64Q315 49 332 46Q335 29 351 36Q366 37 360 55Q371 68 352 79Z"/>
+      </g>
+      <g fill="#b6bc71"><circle cx="7" cy="43" r="13"/><circle cx="21" cy="52" r="9"/><circle cx="84" cy="66" r="8"/><circle cx="256" cy="58" r="10"/><circle cx="339" cy="51" r="13"/><circle cx="350" cy="44" r="10"/></g>
+      <g stroke="#42584a" fill="#ffefc5" stroke-width="1.6" stroke-linejoin="round"><path d="M113 101V69M108 60H118L116 69H110ZM107 60L113 54 119 60ZM239 100V69M234 60H244L242 69H236ZM233 60L239 54 245 60Z"/></g>
+      <path fill="#81975e" d="M0 108Q7 91 18 98Q27 81 42 97Q61 95 64 108Q85 97 105 102Q115 93 129 103L151 112H0ZM211 112Q234 96 254 101Q264 84 278 97Q305 91 307 103Q322 85 330 96Q349 78 360 92V112Z"/>
+      <path fill="#b6bb7c" d="M0 96Q20 99 32 112H0ZM42 112Q64 92 74 105Q104 99 112 112ZM262 112Q287 94 303 108Q327 97 340 112Z"/>
+    </g>
+  </defs>
+  <g opacity=".84">
+    <svg width="100%" height="100%" viewBox="0 0 360 112" preserveAspectRatio="none">
+      <path fill="#f3ede0" d="M0 39Q34 34 71 59T167 68Q231 40 270 57T360 38V112H0Z"/>
+      <path fill="#d2dcc5" d="M0 58Q27 43 84 54T186 86Q263 68 290 43T360 45V112H0Z"/>
+      <path fill="#b9c9ad" d="M0 74Q83 42 160 91Q203 76 275 66T360 29V112H0Z"/>
+      <path fill="#e1dfc2" d="M0 95Q50 68 164 93Q292 58 360 64V112H0Z"/>
+      <path fill="#f9f1dd" d="M179 90Q222 91 169 99L122 112H253Q196 103 199 99T179 90"/>
+    </svg>
+    <svg x="0" width="50%" height="100%" viewBox="0 0 180 112" preserveAspectRatio="xMinYMax meet" overflow="hidden">
+      <use href="#lit-town-buildings" clip-path="url(#lit-left)"/>
+    </svg>
+    <svg x="50%" width="50%" height="100%" viewBox="180 0 180 112" preserveAspectRatio="xMaxYMax meet" overflow="hidden">
+      <use href="#lit-town-buildings" clip-path="url(#lit-right)"/>
+    </svg>
+  </g>
+</svg>

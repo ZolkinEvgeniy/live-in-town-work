@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карточки · Live in Town</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#28283a;background:#ece9df;font:16px/1.45 "Segoe UI",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0}
+button:active{filter:brightness(.93)}
+:focus-visible{outline:3px solid #97581e;outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:815px;margin:auto;padding:20px;display:grid;grid-template-columns: minmax(0,360px) minmax(240px,1fr);gap:40px;align-items:center;min-height:100dvh}
+aside{padding:10px 0;color:#454440;min-width:0}
+aside .brand{font-weight:700;letter-spacing:2px;font-size:12px;color:#2c554b}
+aside h1{font-size:30px;margin:6px 0 16px;line-height:1.2;color:#25243a}
+aside p{font-size:14px;max-width:40ch}
+aside label{display:block;font-size:15px;margin-top:12px}
+aside select,aside button{display:block;width:100%;margin-top:5px;border:1px solid #afafa1;background:#fffaf2;border-radius:10px;padding:10px;font-size:16px;min-height:46px}
+aside button{background:#2c554b;color:#fffaf2;font-weight:600;margin-top:14px}
+aside input{accent-color:#2c554b;width:17px;height:17px;vertical-align:-3px;margin:0 6px 0 0}
+#cards{container-type:inline-size;min-width:0;width:100%;max-width:430px;margin:auto}
+
+
+  #cards .tc-screen {
+    --tc-green:#2c554b; --tc-ink:#25243a; --tc-ivory:#fffaf2;
+    color:var(--tc-ink);text-align:center;font:400 16px/1.35 "Segoe UI",Arial,sans-serif;
+    background:radial-gradient(ellipse at 50% 35%,#fffaf2 4%,transparent 79%),linear-gradient(125deg,#f6dfc9,#ffeed7 52%,#f6dfc9);
+    box-shadow:inset 0 0 0 1px #e2bd98,0 2px #fff9ee,0 3px #d4ae88,0 9px 16px #56371718;
+    border-radius:20px; padding:14px 16px 16px; position:relative; min-height:0px;display:flex;flex-direction:column; box-sizing:border-box
+  }
+  #cards .tc-screen * {box-sizing:border-box}
+  #cards .tc-screen:before {
+    content:"";position:absolute;top:0;left:12%;width:15px;height:20px;
+    background:linear-gradient(90deg,#254a40,#436956 50%,#254a40);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)
+  }
+  #cards .tc-header {display:grid;grid-template-columns:37px minmax(0,1fr) 37px;align-items:center;min-height:32px;font-size:clamp(16px,4.7cqw,18px)}
+  #cards .tc-header strong {font-weight:700;line-height:1.25;text-wrap:balance}
+  #cards .tc-header span {text-align:right;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+  #cards .tc-track {background:#dedac7;height:8px;border-radius:20px;margin-top:8px}
+
+
+ #cards .tc-screen {color-scheme:light;min-height:var(--screen-h,640px);overflow-wrap:anywhere}
+ #cards .tc-header {min-height:44px}
+ #cards .tc-header svg {margin-left:2px}
+ #cards .task {margin:16px 0 12px;font:600 18px/24px "Segoe UI",sans-serif}
+ #cards .ordinal {margin:0 0 8px;color:#635957;font:400 16px/22px "Segoe UI",sans-serif}
+ #cards .paper {background:var(--tc-ivory);border:1px solid #e7cdb1;border-radius:16px;box-shadow:0 2px 3px #8f63461a;position:relative;overflow:hidden;padding:16px;margin-bottom:12px}
+ #cards .en {font-size:40px;font-weight:700;line-height:46px}
+ #cards .ipa {color:#635957;font-size:20px;line-height:26px;margin-top:8px}
+ #cards .tc-town {position:absolute;inset:auto 0 0;width:100%;height:80px}
+ #cards .action {margin-top:auto;min-height:48px;display:grid;place-items:center;background:var(--tc-green);color:var(--tc-ivory);font:600 16px/20px "Segoe UI",sans-serif;border-radius:11px;padding:8px 12px}
+
+ #cards .disc{display:grid;place-items:center;position:relative;width:64px;height:64px;border-radius:50%;background:var(--tc-green);color:var(--tc-ivory)}
+ #cards .arc{position:absolute;width:100%;height:100%;inset:0;transform:rotate(-90deg);fill:none;stroke:#f6e1aa;stroke-width:3;stroke-linecap:round}
+ #cards .tc-screen [hidden]{display:none}
+ #cards .tc-screen button{appearance:none}
+ #cards .paper{touch-action:pan-y;user-select:none;flex-shrink:0}
+ #cards .words{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ #cards .word,#cards .answer-first .meaning{color:var(--tc-ink);font:700 40px/46px "Segoe UI",sans-serif}
+ #cards .sounds{font-size:20px;line-height:26px;color:#635957}
+ #cards .meaning,#cards .answer-first .word{font:400 18px/26px "Segoe UI",sans-serif;color:#635957}
+ #cards .voice{background:transparent;display:grid;place-items:center;position:relative;padding:0;margin:16px auto 0;border-radius:50%}
+ #cards .disc{width:52px;height:52px;box-shadow:0 2px 4px #20362631}
+ #cards .voice:active .disc{background:#203f38}
+ #cards .from-audio .disc{width:64px;height:64px}
+ #cards .from-audio .voice{margin-top:0}
+ #cards .audio-caption{font:600 16px/22px "Segoe UI",sans-serif;color:var(--tc-green);margin-top:8px}
+ #cards .context{border-top:1px solid #e7cdb1;margin-top:12px;padding-top:12px;display:grid;grid-template-columns:1fr 52px;gap:8px 10px;text-align:left;align-items:center}
+ #cards .context .voice{margin:0}
+ #cards .sample{font:400 20px/28px "Segoe UI",sans-serif}
+ #cards .translation{grid-column:1/-1;color:#635957;font:400 17px/24px "Segoe UI",sans-serif;text-wrap:pretty}
+ #cards mark{font-weight:700;color:inherit;background:#f6e1aa;border-radius:3px}
+ #cards .conceal{display:block;color:var(--tc-green);background:none;min-height:44px;padding:0 8px;margin:6px auto -6px;font:600 16px/22px "Segoe UI",sans-serif}
+ #cards .grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto}
+ #cards .grades button{display:grid;place-items:center;border-radius:11px;min-height:48px;font:600 16px/20px "Segoe UI",sans-serif;border:1px solid #b79777;background:var(--tc-ivory);color:var(--tc-green);padding:2px;text-wrap:balance}
+ #cards.small .task{margin:8px 0}
+ #cards.small .paper{padding:10px 12px}
+ #cards.small .context{margin-top:8px;padding-top:8px}
+ #cards.small .reverse>.voice{margin-top:8px}
+ #cards.small .words{gap:4px}
+ #cards.small .conceal{margin:0 auto -6px}
+ #cards.small .tc-screen{padding-top:8px;padding-bottom:12px}
+ #cards.small .tc-track{margin-top:4px}
+
+#cards .tc-screen{min-height:0;height:clamp(568px,calc(100dvh - 40px),760px);overflow:hidden}
+#cards .tc-header{grid-template-columns:44px 1fr 44px;flex-shrink:0}
+#cards .tc-header span{white-space:nowrap}
+#cards .pause{display:grid;place-items:center;min-height:44px;background:transparent;margin-left:-10px;width:44px}
+#cards .tc-track{flex:none;overflow:hidden}
+#cards .tc-track i{display:block;height:100%;background:#2c554b;border-radius:8px;transition:width 180ms ease-out}
+#cards .task{flex:none;margin:14px 0 12px;min-height:var(--task-height,24px);text-wrap:balance;display:grid;align-items:center}
+#cards .reading{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;margin-bottom:12px}
+#cards .paper{margin:0;overflow-wrap:anywhere;transform-origin:center}
+#cards .voice{background:none}
+#cards .voice:disabled{opacity:.55}
+#cards .voice .arc{visibility:hidden}
+#cards .voice.playing .arc{visibility:visible}
+#cards .from-audio .voice{display:flex;flex-direction:column;align-items:center;gap:8px}
+#cards .from-audio .audio-caption{margin-top:0}
+#cards .from-audio .disc svg:first-child{width:32px;height:32px}
+#cards .context{grid-template-columns:minmax(0,1fr) 52px}
+#cards .context.single{grid-template-columns:1fr}
+#cards .context mark{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#cards .grades,#cards .action,#cards .foot{flex-shrink:0}
+#cards .grades button{width:100%;min-width:0}
+#cards .task:focus,#cards .page-title:focus{outline:none}
+#cards .action{margin:0;width:100%}
+#cards .secondary{color:#2c554b;background:#fffaf2;border:1px solid #ac977a}
+#cards .foot{display:grid;gap:8px}
+#cards .foot.pair{grid-template-columns:1fr 1fr}
+#cards .notice{font:600 16px/22px "Segoe UI",sans-serif;color:#874227;margin:10px auto 0}
+#cards .page{flex:1;overflow:auto;text-align:left;padding:4px 2px 12px;min-height:0}
+#cards .page-title{text-align:center;font-size:24px;line-height:30px;margin:22px 0 16px}
+#cards .surface{border-radius:16px;background:#fffaf2;border:1px solid #e7cdb1;padding:16px;margin:12px 0}
+#cards .surface h3{margin:0 0 8px;font-size:18px}
+#cards .stat{display:flex;justify-content:space-between;padding:6px 0;gap:8px}
+#cards .detail{padding:7px 0;border-top:1px solid #ecdec8}
+#cards .detail small{display:block;color:#635957;font-size:15px}
+#cards .subtle{font-size:16px;text-align:center;color:#635957}
+#cards .page .action{margin-top:12px}
+#cards .page[hidden],#cards .tc-screen>*[hidden]{display:none}
+#cards.small .task{margin:8px 0}
+#cards.small .tc-track{margin-top:4px}
+#cards.small .paper{padding:12px}
+#cards.small .reading{margin-bottom:8px}
+#cards.small .tc-screen{padding-top:8px}
+#cards.no-motion .tc-track i{transition:none}
+@container(max-width:342px){#cards .grades button{padding:2px 4px}#cards .tc-screen{padding-left:12px;padding-right:12px}}
+@media(max-width:700px){
+ main{display:block;padding:0 0 16px}
+ #cards .tc-screen{height:min(100dvh,840px);border-radius:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ aside{max-width:430px;margin:auto;padding:22px 16px}
+}
+</style>
+</head>
+<body>
+<main>
+<div id="cards" role="region" aria-label="Тренажёр слов">
+ <div class="tc-screen">
+  <header class="tc-header">
+   <button type="button" class="pause" aria-label="Пауза"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3L17 17M3 17L17 3"/></svg></button>
+   <strong>Карточки</strong><span></span>
+  </header>
+  <div class="tc-track" aria-hidden="true"><i></i></div>
+  <h2 tabindex="-1" class="task"></h2>
+  <div class="reading"><div class="paper"></div></div>
+  <div class="page" hidden></div>
+  <div class="foot"></div>
+ </div>
+</div>
+<aside aria-label="Настройки демонстрации">
+ <div class="brand">LIVE IN TOWN</div>
+ <h1>Карточки</h1>
+ <p>Пять примеров из «Яблок для Нины». Откройте ответ кнопкой или свайпом влево. Свайп вправо вернёт вопрос до самооценки.</p>
+ <label>Режим следующего раунда
+ <select id="mode">
+ <option value="mixed">Смешанный</option><option value="en">Английский → русский</option>
+ <option value="ru">Русский → английский</option><option value="audio">Аудио → перевод</option>
+ </select></label>
+ <button type="button" id="start">Начать новый раунд</button>
+ <label><input id="swipes" type="checkbox" checked>Свайпы</label>
+ <label><input id="motion" type="checkbox" checked>Анимации</label>
+ <label><input id="fault" type="checkbox">Проверить сбой озвучки</label>
+ <p id="voiceInfo"></p>
+ <p id="storageInfo">Самооценки сохраняются только в этом браузере, отдельно от игры.</p>
+</aside>
+</main>
+<template id="town"><svg class="tc-town"  xmlns="http://www.w3.org/2000/svg" width="100%" height="80" aria-hidden="true" focusable="false" style="pointer-events:none">
+  <defs>
+    <clipPath id="lit-first-0-left"><rect width="180" height="112"/></clipPath>
+    <clipPath id="lit-first-0-right"><rect x="180" width="180" height="112"/></clipPath>
+    <g id="lit-first-0-town-buildings">
+      <path fill="#f2d6af" d="M74 100V66H109V100M109 97V74H134V97M226 97V71H250V97M250 98V60H279V98"/>
+      <path fill="#c38964" d="M70 69L87 52H100L114 69ZM106 75L113 66H129L137 75ZM223 72L237 60 253 72ZM246 61L258 48H271L282 61Z"/>
+      <path fill="#708e7d" d="M82 75h6v9h-6ZM96 75h6v9h-6ZM115 80h4v6h-4ZM125 80h4v6h-4ZM233 78h5v9h-5ZM257 69h6v8h-6ZM268 69h5v8h-5Z"/>
+      <g stroke="#91654a" stroke-linejoin="round" stroke-width=".85">
+        <path fill="#f6dbac" d="M-5 109V35L20 12 47 35V107Z"/>
+        <path fill="#ffeac8" d="M33 107V50H77V106Z"/>
+        <path fill="#b46842" d="M-9 31L20 6 50 35 46 37 20 13 -4 36ZM28 52L38 38H68L80 52Z"/>
+        <path fill="#f0c99a" d="M273 102V45H326V106ZM319 106V26L343 8 365 25V108Z"/>
+        <path fill="#bb6645" d="M267 47L278 32H315L331 47ZM312 28L343 2 366 19 361 24 343 9 318 30Z"/>
+        <path fill="#608475" d="M8 36h7v13H8ZM24 36h7v13h-7ZM42 58h7v10h-7ZM60 58h7v10h-7ZM282 53h7v13h-7ZM300 53h7v13h-7ZM328 32h8v13h-8ZM346 32h8v13h-8Z"/>
+        <path fill="#587164" d="M39 78h32v24H39ZM284 78h13v24h-13ZM303 78h9v24h-9ZM332 104V77Q341 65 350 77V104Z"/>
+        <path fill="#fff1d2" d="M34 70H75L81 81H28ZM277 68H316L320 78H273Z"/>
+        <path fill="#cb704a" stroke="none" d="M34 70h5l-4 11h-7ZM45 70h6v11h-8ZM57 70h6l2 11h-7ZM69 70h6l6 11h-7ZM277 68h5l-3 10h-6ZM288 68h6v10h-7ZM300 68h6l2 10h-7ZM311 68h5l4 10h-6Z"/>
+      </g>
+      <path stroke="#826140" stroke-width="2.8" d="M88 101L87 67M259 103L260 60M16 111L15 58M344 108L345 65"/>
+      <g fill="#80975c">
+        <path d="M4 74Q-5 69 1 54Q-7 39 5 35Q10 19 23 34Q39 35 32 52Q40 67 22 70Z"/>
+        <path d="M83 86Q72 81 79 72Q76 59 86 55Q99 59 96 72Q103 81 91 86Z"/>
+        <path d="M253 82Q242 76 249 65Q246 52 258 45Q271 47 270 62Q282 76 266 82Z"/>
+        <path d="M340 79Q321 81 326 64Q315 49 332 46Q335 29 351 36Q366 37 360 55Q371 68 352 79Z"/>
+      </g>
+      <g fill="#b6bc71"><circle cx="7" cy="43" r="13"/><circle cx="21" cy="52" r="9"/><circle cx="84" cy="66" r="8"/><circle cx="256" cy="58" r="10"/><circle cx="339" cy="51" r="13"/><circle cx="350" cy="44" r="10"/></g>
+      <g stroke="#42584a" fill="#ffefc5" stroke-width="1.6" stroke-linejoin="round"><path d="M113 101V69M108 60H118L116 69H110ZM107 60L113 54 119 60ZM239 100V69M234 60H244L242 69H236ZM233 60L239 54 245 60Z"/></g>
+      <path fill="#81975e" d="M0 108Q7 91 18 98Q27 81 42 97Q61 95 64 108Q85 97 105 102Q115 93 129 103L151 112H0ZM211 112Q234 96 254 101Q264 84 278 97Q305 91 307 103Q322 85 330 96Q349 78 360 92V112Z"/>
+      <path fill="#b6bb7c" d="M0 96Q20 99 32 112H0ZM42 112Q64 92 74 105Q104 99 112 112ZM262 112Q287 94 303 108Q327 97 340 112Z"/>
+    </g>
+  </defs>
+  <g opacity=".84">
+    <svg width="100%" height="100%" viewBox="0 0 360 112" preserveAspectRatio="none">
+      <path fill="#f3ede0" d="M0 39Q34 34 71 59T167 68Q231 40 270 57T360 38V112H0Z"/>
+      <path fill="#d2dcc5" d="M0 58Q27 43 84 54T186 86Q263 68 290 43T360 45V112H0Z"/>
+      <path fill="#b9c9ad" d="M0 74Q83 42 160 91Q203 76 275 66T360 29V112H0Z"/>
+      <path fill="#e1dfc2" d="M0 95Q50 68 164 93Q292 58 360 64V112H0Z"/>
+      <path fill="#f9f1dd" d="M179 90Q222 91 169 99L122 112H253Q196 103 199 99T179 90"/>
+    </svg>
+    <svg x="0" width="50%" height="100%" viewBox="0 0 180 112" preserveAspectRatio="xMinYMax meet" overflow="hidden">
+      <use href="#lit-first-0-town-buildings" clip-path="url(#lit-first-0-left)"/>
+    </svg>
+    <svg x="50%" width="50%" height="100%" viewBox="180 0 180 112" preserveAspectRatio="xMaxYMax meet" overflow="hidden">
+      <use href="#lit-first-0-town-buildings" clip-path="url(#lit-first-0-right)"/>
+    </svg>
+  </g>
+</svg></template>
+<template id="speaker"><span class="disc"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15.5 8Q19.5 12 15.5 16M18.5 5Q25 12 18.5 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="arc" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="100" stroke-dashoffset="60"/></svg></span></template>
+<script type="application/json" id="items">
+[
+  {
+    "id": "cinnamon",
+    "en": "cinnamon",
+    "ru": "корица",
+    "ipa": "/ˈsɪnəmən/",
+    "quest": 42,
+    "node": 136,
+    "answer": 56,
+    "example": "Hi. Do you have any cinnamon?",
+    "translation": "Здравствуйте. У вас есть корица?"
+  },
+  {
+    "id": "green-apples",
+    "en": "green apples",
+    "ru": "зелёные яблоки",
+    "ipa": "/ɡriːn ˈæpəlz/",
+    "quest": 42,
+    "node": 138,
+    "answer": 60,
+    "example": "Are those green apples sweet?",
+    "translation": "Те зелёные яблоки сладкие?"
+  },
+  {
+    "id": "have-a-nice-day",
+    "en": "Have a nice day",
+    "ru": "Хорошего дня",
+    "ipa": "/hæv ə naɪs deɪ/",
+    "quest": 42,
+    "node": 139,
+    "answer": null,
+    "example": "Here you go. Have a nice day!",
+    "translation": "Вот, пожалуйста. Хорошего дня!"
+  },
+  {
+    "id": "ground-cinnamon",
+    "en": "ground cinnamon",
+    "ru": "молотая корица",
+    "ipa": "/ɡraʊnd ˈsɪnəmən/",
+    "quest": 42,
+    "node": 137,
+    "answer": null,
+    "example": "Yes. Ground cinnamon or cinnamon sticks?",
+    "translation": "Да. Молотая или в палочках?"
+  },
+  {
+    "id": "grocery-store",
+    "en": "grocery store",
+    "ru": "продуктовый магазин",
+    "ipa": "/ˈɡroʊsəri stɔːr/",
+    "quest": 13,
+    "node": 76,
+    "answer": null,
+    "example": "Oh, cinnamon. I don’t have any at home. Could you get some from the grocery store and bring it back here?",
+    "translation": "Ой, корица. У меня дома её нет. Можешь взять немного в продуктовом и принести сюда?"
+  }
+]
+</script>
+<script>
+"use strict";
+(()=>{
+const q=selector=>document.querySelector(selector);
+const root=q("#cards"),screen=q(".tc-screen"),area=q(".reading"),paper=q(".paper"),foot=q(".foot"),page=q(".page"),task=q(".task");
+const items=JSON.parse(q("#items").textContent);
+const directions=["en","ru","audio"],labels=["Не помню","С трудом","Помню"];
+const instructions={en:"Вспомни перевод",ru:"Вспомни, как это по-английски",audio:"Послушай и вспомни перевод"};
+const names={en:"С английского",ru:"С русского",audio:"На слух"};
+const storeKey="live-in-town.demo.cards.v1";
+const synth=window.speechSynthesis;
+let voice=null,run=null,drag=null,screenName="",failure="",manual=false,previous="";
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+q("#motion").checked=!reduced.matches;
+const motion=()=>q("#motion").checked&&!reduced.matches;
+function settings(){root.classList.toggle("no-motion",!motion());}
+q("#motion").onchange=settings;
+reduced.addEventListener("change",settings);
+settings();
+function voices(){
+ const list=synth?synth.getVoices().filter(v=>v.localService&&/^en[-_]/i.test(v.lang)):[];
+ voice=list.find(v=>v.lang==="en-US")||list[0]||null;
+ q("#voiceInfo").textContent=voice?"В демонстрации текст читает локальный голос "+voice.name+".":"Локальный английский голос пока недоступен. Можно пройти текстовые карточки.";
+}
+voices();
+if(synth)synth.addEventListener("voiceschanged",()=>{
+ const ready=!!voice;
+ voices();
+ if(ready===!!voice||screenName!=="card")return;
+ if(!ready&&s.mode==="mixed"&&!s.back&&!s.results.length&&!s.skips&&
+    !s.deck.some(card=>card.dir==="audio")&&s.fresh){
+  s=build("mixed");save();showCard(true);
+ }else if(!run)draw();
+});
+function load(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(storeKey));
+  if(saved&&saved.history&&(!saved.session||saved.session.deck.every(c=>items.some(i=>i.id===c.id)&&directions.includes(c.dir))))return saved;
+ }catch{}
+ return {history:{},session:null};
+}
+let db=load(),s=db.session;
+if(s)s.fresh=false;
+function save(){
+ db.session=s;
+ try{localStorage.setItem(storeKey,JSON.stringify(db));}
+ catch{q("#storageInfo").textContent="Браузер ограничил сохранение. Демонстрация работает до закрытия страницы."}
+}
+const current=()=>s.deck[s.results.length];
+const item=()=>items.find(i=>i.id===current()?.id);
+function build(mode){
+ const available=directions.filter(d=>d!=="audio"||voice);
+ const deck=[],count={en:0,ru:0,audio:0};
+ for(const entry of items){
+  if(mode==="audio"&&!voice)continue;
+  const h=db.history[entry.id]||{};
+  const priority=d=>h[d]??1.5;
+  const dir=mode!=="mixed"?mode:[...available].sort((a,b)=>
+   priority(a)-priority(b)||Number(deck.at(-1)?.dir===a)-Number(deck.at(-1)?.dir===b)||count[a]-count[b]
+  )[0];
+  deck.push({id:entry.id,dir}); count[dir]++;
+ }
+ return {mode,deck,results:[],back:false,skips:0,finished:false,early:false,fresh:!voice};
+}
+function begin(){
+ voices();s=build(q("#mode").value);save();
+ if(!s.deck.length){s=null;save();panel("empty");return}
+ showCard(true);
+}
+function element(tag,cls,text){
+ const e=document.createElement(tag);e.className=cls;
+ if(text!==undefined)e.textContent=text;
+ return e;
+}
+function button(label,fn,cls="action"){
+ const b=element("button",cls,label);b.type="button";b.onclick=fn;return b;
+}
+function stopVoice(){
+ if(!run)return;
+ const old=run;run=null;
+ clearTimeout(old.delay);clearTimeout(old.limit);
+ old.button.classList.remove("playing");
+ if(old.button.querySelector(".audio-caption"))old.button.querySelector(".audio-caption").textContent="Прослушать ещё раз";
+ synth?.cancel();
+}
+function resetDrag(){
+ drag=null;paper.style.transform="";paper.getAnimations().forEach(a=>a.cancel());
+}
+function play(kind,automatic=false){
+ stopVoice();failure="";manual=false;
+ const b=paper.querySelector('[data-sound="'+kind+'"]');
+ if(!b||screenName!=="card")return;
+ const caption=b.querySelector(".audio-caption");
+ const error=()=>{
+  stopVoice();
+  if(kind==="term"&&current().dir==="audio"&&!s.back){panel("fault");return}
+  failure=kind;draw();
+ };
+ if(!voice||!window.SpeechSynthesisUtterance||q("#fault").checked){error();return}
+ const utter=new SpeechSynthesisUtterance(kind==="line"?item().example:item().en);
+ utter.voice=voice;utter.lang=voice.lang;utter.rate=.9;
+ const active=run={button:b,utter,kind,started:false};
+ active.delay=setTimeout(()=>{if(run===active&&!active.started&&caption)caption.textContent="Загрузка записи"},300);
+ active.limit=setTimeout(()=>{
+  if(run!==active)return;
+  if(automatic&&!active.started){stopVoice();manual=true;draw()}else error();
+ },4000);
+ utter.onstart=()=>{
+  if(run!==active)return;
+  active.started=true;clearTimeout(active.limit);
+  active.limit=setTimeout(()=>{if(run===active)error()},30000);
+  active.button.classList.add("playing");
+  if(caption)caption.textContent="Идёт воспроизведение";
+ };
+ utter.onend=()=>{if(run===active)stopVoice()};
+ utter.onerror=e=>{
+  if(run!==active)return;
+  if(e.error==="not-allowed"&&automatic){stopVoice();manual=true;draw()}else error();
+ };
+ try{synth.speak(utter)}catch{error()}
+}
+function speaker(kind,large=false){
+ const b=button("",()=>play(kind),"voice");
+ b.dataset.sound=kind;
+ b.setAttribute("aria-label",kind==="line"?"Прослушать реплику":"Прослушать слово или выражение");
+ b.append(q("#speaker").content.cloneNode(true));
+ if(large)b.append(element("span","audio-caption",manual?"Прослушать":"Прослушать ещё раз"));
+ if(failure===kind){
+  b.setAttribute("aria-label","Повторить воспроизведение");
+  b.onclick=()=>{failure="";draw();play(kind)};
+ }
+ return b;
+}
+function fit(){
+ if(screenName!=="card")return;
+ const target=paper.querySelector(".primary");
+ if(target){
+  const phrase=target.textContent.trim().includes(" ");
+  let best=Infinity,chosen;
+  const sizes=phrase?[32,30,28]:[40,38,36,34,32,30,28,26,24];
+  const apply=n=>{target.style.fontSize=n+"px";target.style.lineHeight=(n+6)+"px"};
+  for(const size of sizes){
+   apply(size);
+   const lines=Math.round(target.offsetHeight/(size+6));
+   if(lines<best){chosen=size;best=lines}
+   if(lines===1)break;
+  }
+  apply(chosen||sizes[0]);
+ }
+ const town=paper.querySelector(".tc-town");
+ if(town)town.style.display=paper.offsetHeight>area.clientHeight||paper.clientWidth<245?'none':'';
+}
+function example(entry){
+ const block=element("div","context"+(voice?"":" single")),sentence=element("div","sample");
+ sentence.lang="en";
+ const pos=entry.example.toLowerCase().indexOf(entry.en.toLowerCase());
+ if(pos<0)sentence.textContent=entry.example;
+ else{
+  const end=pos+entry.en.length;
+  sentence.append(entry.example.slice(0,pos),element("mark","",entry.example.slice(pos,end)),entry.example.slice(end));
+ }
+ block.append(sentence);
+ if(voice)block.append(speaker("line"));
+ block.append(element("div","translation",entry.translation));
+ return block;
+}
+function draw(){
+ const entry=item(),dir=current().dir;
+ const back=s.back,englishFirst=dir==="ru";
+ task.textContent=back?"Оцени свой ответ":instructions[dir];
+ paper.replaceChildren(element("div","ordinal","Карточка "+(s.results.length+1)+" из "+s.deck.length));
+ foot.replaceChildren();foot.className="foot";
+ const en=element("div","word",entry.en),ru=element("div","meaning",entry.ru),ipa=element("div","sounds",entry.ipa);
+ en.lang=ipa.lang="en";
+ if(!back){
+  if(dir==="audio"){
+   const box=element("div","from-audio");box.append(speaker("term",true));paper.append(box);
+  }else if(dir==="ru"){
+   ru.className="en primary";paper.append(ru);
+  }else{
+   en.className="en primary";ipa.className="ipa";paper.append(en);
+   if(entry.ipa)paper.append(ipa);
+   if(voice)paper.append(q("#town").content.cloneNode(true),speaker("term"));
+  }
+  foot.append(button("Показать ответ",flip));
+ }else{
+  const reverse=element("div","reverse"+(englishFirst?"":" answer-first"));
+  const words=element("div","words");
+  (englishFirst?en:ru).classList.add("primary");
+  if(!englishFirst)words.append(ru);
+  words.append(en);if(entry.ipa)words.append(ipa);
+  if(englishFirst)words.append(ru);
+  reverse.append(words);
+  if(voice)reverse.append(speaker("term"));
+  if(entry.example)reverse.append(example(entry));
+  reverse.append(button("Скрыть ответ",flip,"conceal"));
+  paper.append(reverse);
+  const grades=element("div","grades");
+  const expected=current();
+  labels.forEach((text,index)=>grades.append(button(text,()=>grade(expected,index),"rating")));
+  foot.append(grades);
+ }
+ if(failure){
+  const note=element("div","notice",failure==="line"?"Не удалось озвучить реплику. Нажми на динамик ещё раз.":"Не удалось озвучить слово. Нажми на динамик ещё раз.");
+  note.setAttribute("role","status");paper.append(note);
+ }
+ if(run){
+  const b=paper.querySelector('[data-sound="'+run.kind+'"]');
+  if(b){run.button=b;if(run.started)b.classList.add("playing")}else stopVoice();
+ }
+ area.scrollTop=0;fit();
+}
+function focusTask(){task.focus({preventScroll:true})}
+function flip(){
+ if(screenName!=="card")return;
+ const from=paper.cloneNode(true),sign=s.back?1:-1,scroll=area.scrollTop;
+ const oldAngle=paper.style.transform||"perspective(950px) rotateY(0deg)";
+ resetDrag();
+ if(s.back||current().dir!=="audio"||!run?.started)stopVoice();
+ s.back=!s.back;s.fresh=false;failure="";save();draw();focusTask();
+ area.querySelectorAll("[inert]").forEach(n=>n.remove());
+ if(!motion())return;
+ const side="perspective(950px) rotateY(";
+ from.setAttribute("aria-hidden","true");from.inert=true;
+ from.style.cssText="position:absolute;left:0;top:"+(-scroll)+"px;width:100%;margin:0;pointer-events:none";
+ from.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));
+ area.append(from);
+ const out=from.animate([{transform:oldAngle},{transform:side+(sign*90)+"deg)"}],{duration:130,easing:"ease-in",fill:"forwards"});
+ out.onfinish=out.oncancel=()=>from.remove();
+ paper.animate([{transform:side+(-sign*90)+"deg)"},{transform:side+"0deg)"}],{duration:130,delay:130,fill:"backwards",easing:"ease-out"});
+}
+function showCard(autoplay=false,move=false){
+ clearView("card");manual=!autoplay;failure="";
+ q(".tc-header span").textContent=s.results.length+"/"+s.deck.length;
+ q(".tc-track i").style.width=(100*s.results.length/s.deck.length)+"%";
+ draw();focusTask();
+ if(move&&motion())paper.animate([{transform:"translateX(32px)",opacity:.3},{transform:"translateX(0)",opacity:1}],{duration:200,easing:"ease-out"});
+ if(autoplay&&current().dir==="audio"&&!s.back)play("term",true);
+ else if(current().dir==="audio"&&!s.back&&!voice)panel("fault");
+}
+function grade(card,value){
+ if(screenName!=="card"||!s.back||card!==current())return;
+ s.results.push({...card,value});
+ (db.history[card.id]??={})[card.dir]=value;
+ s.back=false;save();
+ if(current())showCard(true,true);else finish(false);
+}
+function clearView(name){
+ stopVoice();resetDrag();screenName=name;
+ area.querySelectorAll("[inert]").forEach(n=>n.remove());
+ const card=name==="card";
+ for(const e of [area,task,q(".tc-header"),q(".tc-track")])e.hidden=!card;
+ page.hidden=card;page.replaceChildren();page.scrollTop=0;foot.replaceChildren();foot.className="foot";
+ if(!card){paper.replaceChildren();task.textContent=""}
+}
+function panel(name){
+ clearView(name);
+ const title=element("h2","page-title",{
+  pause:"Пауза",confirm:"Завершить тренировку?",home:"Карточки",fault:"Не удалось воспроизвести аудиозапись",
+  empty:"Нет доступных записей",summary:"Итоги тренировки",replace:"Начать новый раунд?"
+ }[name]);
+ title.tabIndex=-1;page.append(title);
+ const note=text=>page.append(element("p","subtle",text));
+ const resume=()=>showCard(false);
+ if(name==="pause"){
+  page.append(button("Продолжить тренировку",resume),
+   button("Сохранить и выйти",()=>{save();panel("home")},"action secondary"),
+   button("Завершить тренировку",()=>panel("confirm"),"action secondary"));
+ }else if(name==="confirm"){
+  note("В итогах останутся только карточки с самооценкой.");
+  foot.append(button("Продолжить тренировку",resume),button("Завершить тренировку",()=>finish(true),"action secondary"));
+ }else if(name==="home"){
+  if(s&&!s.finished){
+   note("Сохранена карточка "+(s.results.length+1)+" из "+s.deck.length+".");
+   page.append(button("Продолжить тренировку",resume));
+  }else{
+   note("Выбери режим в настройках демонстрации или повтори раунд.");
+   page.append(button("Начать тренировку",begin));
+  }
+ }else if(name==="replace"){
+  note("Текущий раунд закроется. Уже выставленные самооценки сохранятся.");
+  foot.append(button("Вернуться",()=>previous==="card"?resume():panel(previous)),button("Начать новый раунд",begin,"action secondary"));
+ }else if(name==="fault"){
+  note("Повтори попытку или пропусти эту карточку. Пропуск не влияет на самооценки.");
+  foot.classList.add("pair");
+  foot.append(button("Пропустить",()=>{
+   s.deck.splice(s.results.length,1);s.skips++;save();
+   if(current())showCard(true,true);else finish(false);
+  },"action secondary"),button("Повторить",()=>{voices();showCard(true)}));
+ }else if(name==="empty"){
+  note("Для этого режима нужен локальный английский голос. Можно выбрать текстовые карточки.");
+  foot.append(button("С английского",()=>{q("#mode").value="en";begin()}));
+ }else if(name==="summary"){
+  const n=s.results.length;
+  if(s.early)note("Тренировка завершена досрочно.");
+  if(s.skips)note("Пропущено из-за сбоя записи — "+s.skips+".");
+  if(n){
+   note("Выполнено заданий — "+n+". Разных слов и выражений — "+new Set(s.results.map(r=>r.id)).size+".");
+   const stats=element("div","surface");
+   stats.append(element("h3","","Самооценка"));
+   labels.forEach((text,k)=>{
+    const row=element("div","stat",text);
+    row.append(element("strong","",s.results.filter(r=>r.value===k).length));stats.append(row);
+   });
+   page.append(stats);
+   const more=s.results.filter(r=>r.value<2);
+   if(more.length){
+    const box=element("div","surface");
+    box.append(element("h3","","Что повторить"));
+    for(const r of more){
+     const x=items.find(entry=>entry.id===r.id),row=element("div","detail",x.en+" — "+x.ru);
+     row.append(element("small","",names[r.dir]+" · "+labels[r.value]));box.append(row);
+    }
+    page.append(box);
+   }
+  }else note("Нет выполненных заданий");
+  foot.append(button("Готово",()=>{s=null;save();panel("home")}));
+ }
+ title.focus({preventScroll:true});
+}
+function finish(early){s.early=early;s.finished=true;save();panel("summary")}
+q(".pause").onclick=()=>panel("pause");
+q("#start").onclick=()=>{
+ if(screenName==="replace")return;
+ if(s&&!s.finished){previous=screenName;panel("replace")}else begin();
+};
+q("#fault").onchange=()=>{
+ if(screenName!=="card")return;
+ if(q("#fault").checked&&run)play(run.kind);
+ else if(failure){failure="";draw()}
+};
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden&&screenName==="card")panel("pause");
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!e.repeat){
+  if(screenName==="card")panel("pause");
+  else if(screenName==="pause")showCard(false);
+ }
+});
+function cancel(){
+ const old=paper.style.transform;
+ resetDrag();
+ if(old&&motion())paper.animate([{transform:old},{transform:"none"}],{duration:120});
+}
+document.addEventListener("pointerdown",e=>{if(drag&&e.pointerId!==drag.id)cancel()},true);
+paper.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||!q("#swipes").checked||e.target.closest("button")||!getSelection().isCollapsed)return;
+ const box=screen.getBoundingClientRect();
+ if(Math.min(e.clientX-box.left,box.right-e.clientX)<24)return;
+ resetDrag();drag={x:e.clientX,y:e.clientY,id:e.pointerId,sign:s.back?1:-1};
+ paper.setPointerCapture(e.pointerId);
+};
+function dragDistance(e){
+ if(!drag||e.pointerId!==drag.id)return 0;
+ const x=(e.clientX-drag.x)*drag.sign,y=Math.abs(e.clientY-drag.y);
+ if(!drag.started&&Math.max(Math.abs(x),y)<10)return 0;
+ if(x<=0||x<y*1.6||!getSelection().isCollapsed){cancel();return 0}
+ drag.started=true;
+ return x;
+}
+paper.onpointermove=e=>{
+ const x=dragDistance(e);
+ if(x&&motion())paper.style.transform="perspective(950px) rotateY("+drag.sign*Math.min(55,x*140/paper.clientWidth)+"deg)";
+};
+paper.onpointerup=e=>{
+ const x=dragDistance(e);
+ if(x>=Math.max(56,Math.min(88,paper.clientWidth*.22)))flip();else cancel();
+};
+paper.onlostpointercapture=paper.onpointercancel=()=>{if(drag)cancel()};
+paper.addEventListener("selectstart",()=>{if(drag)cancel()});
+function resize(){
+ root.classList.toggle("small",screen.clientHeight<640||screen.clientWidth<350);
+ const probe=element("div","task");
+ probe.style.cssText="visibility:hidden;min-height:0;margin:0";
+ screen.append(probe);
+ const height=Math.max(...Object.values(instructions).map(text=>{
+  probe.textContent=text;
+  return probe.offsetHeight;
+ }));
+ probe.remove();
+ screen.style.setProperty("--task-height",height+"px");
+ fit();
+}
+new ResizeObserver(resize).observe(screen);
+resize();
+if(s){q("#mode").value=s.mode;panel(s.finished?"summary":"home")}else begin();
+})();
+</script>
+</body>
+</html>
