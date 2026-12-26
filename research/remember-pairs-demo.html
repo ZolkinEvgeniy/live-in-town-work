@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Запомни пары · Live in Town</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#28283a;background:#ece9df;font:16px/1.45 "Segoe UI",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0}
+button:enabled:active{filter:brightness(.93)}
+:focus-visible{outline:3px solid #97581e;outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:815px;margin:auto;padding:20px;display:grid;grid-template-columns: minmax(0,360px) minmax(240px,1fr);gap:40px;align-items:center;min-height:100dvh}
+aside{padding:10px 0;color:#454440;min-width:0}
+aside .brand{font-weight:700;letter-spacing:2px;font-size:12px;color:#2c554b}
+aside h1{font-size:30px;margin:6px 0 16px;line-height:1.2;color:#25243a}
+aside p{font-size:14px;max-width:40ch}
+aside label{display:block;font-size:15px;margin-top:12px}
+aside select,aside button{display:block;width:100%;margin-top:5px;border:1px solid #afafa1;background:#fffaf2;border-radius:10px;padding:10px;font-size:16px;min-height:46px}
+aside button{background:#2c554b;color:#fffaf2;font-weight:600;margin-top:14px}
+aside input{accent-color:#2c554b;width:17px;height:17px;vertical-align:-3px;margin:0 6px 0 0}
+#cards{container-type:inline-size;min-width:0;width:100%;max-width:430px;margin:auto}
+
+
+  #cards .tc-screen {
+    --tc-green:#2c554b; --tc-ink:#25243a; --tc-ivory:#fffaf2;
+    color:var(--tc-ink);text-align:center;font:400 16px/1.35 "Segoe UI",Arial,sans-serif;
+    background:radial-gradient(ellipse at 50% 35%,#fffaf2 4%,transparent 79%),linear-gradient(125deg,#f6dfc9,#ffeed7 52%,#f6dfc9);
+    box-shadow:inset 0 0 0 1px #e2bd98,0 2px #fff9ee,0 3px #d4ae88,0 9px 16px #56371718;
+    border-radius:20px; padding:14px 16px 16px; position:relative; min-height:0px;display:flex;flex-direction:column; box-sizing:border-box
+  }
+  #cards .tc-screen * {box-sizing:border-box}
+  #cards .tc-screen:before {
+    content:"";position:absolute;top:0;left:12%;width:15px;height:20px;
+    background:linear-gradient(90deg,#254a40,#436956 50%,#254a40);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)
+  }
+  #cards .tc-header {display:grid;grid-template-columns:37px minmax(0,1fr) 37px;align-items:center;min-height:32px;font-size:clamp(16px,4.7cqw,18px)}
+  #cards .tc-header strong {font-weight:700;line-height:1.25;text-wrap:balance}
+  #cards .tc-header span {text-align:right;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+  #cards .tc-track {background:#dedac7;height:8px;border-radius:20px;margin-top:8px}
+
+
+
+button:disabled{cursor:default}
+#cards .tc-screen{color-scheme:light;height:clamp(568px,calc(100dvh - 40px),760px);overflow:hidden}
+#cards .tc-header{grid-template-columns:44px minmax(0,1fr) 44px;min-height:44px;flex-shrink:0}
+#cards .pause{display:grid;place-items:center;min-height:44px;background:transparent;margin-left:-9px;width:44px}
+#cards .tc-track{flex:none;overflow:hidden}
+#cards .tc-track i{display:block;height:100%;background:#2c554b;border-radius:8px;transition:width 180ms ease-out}
+#cards .instruction{display:flex;align-items:center;justify-content:center;flex:none;gap:7px;min-height:48px;margin:6px 0 8px}
+#cards .task{margin:0;font:600 18px/24px "Segoe UI",sans-serif;text-wrap:balance}
+#cards .task:focus,#cards .page-title:focus{outline:none}
+#cards .miss .task{color:#96372f}
+#cards .ack{color:#fffaf2;background:#2c554b;border-radius:11px;min-height:44px;padding:6px 13px;font-weight:600}
+#cards .board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:8px}
+#cards .tile{position:relative;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:var(--tc-ivory);border-radius:11px;box-shadow:inset 0 0 0 1px #cfa876,0 2px 2px #6842240b;transition:background-color 100ms,box-shadow 100ms}
+#cards .en{grid-template-rows:minmax(0,1fr) 44px}
+#cards .pick,#cards .listen{background:transparent;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;touch-action:manipulation}
+#cards .pick{font:600 18px/22px "Segoe UI",sans-serif;border-radius:11px;padding:6px 6px 3px;text-wrap:balance}
+#cards .pick span{overflow-wrap:normal;word-break:normal;max-width:100%}
+#cards .pick.phrase{font:600 16px/20px "Segoe UI",sans-serif}
+#cards .ru .pick{padding:16px 6px 10px}
+#cards .listen{min-height:44px;width:44px;justify-self:center;border-radius:12px;color:#2c554b}
+#cards .disc{display:grid;place-items:center;width:34px;height:34px;background:#e6eee6;border-radius:50%;position:relative}
+#cards .arc{inset:0;position:absolute;transform:rotate(-90deg);fill:none;stroke:#f6e1aa;stroke-width:4;stroke-linecap:round;visibility:hidden}
+#cards .listen.playing .disc{background:#2c554b;color:#fffaf2}
+#cards .listen.playing .arc{visibility:visible}
+#cards .listen:disabled .disc{background:#eee9df;color:#837568}
+#cards .listen:focus-visible,#cards .pick:focus-visible{outline-offset:-4px;outline:2px solid #25243a}
+#cards .badge{position:absolute;left:8px;top:7px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;color:var(--tc-ivory);pointer-events:none}
+#cards .en .badge{top:auto;bottom:15px;left:10px}
+#cards .selected{background:#fcf0cf;box-shadow:inset 0 0 0 2px #936126}
+#cards .selected .badge{background:#936126}
+#cards .found{background:#e5f1e6;box-shadow:inset 0 0 0 2px #317458;color:#205845}
+#cards .found .badge{background:#27644f}
+#cards .found .disc{background:#d2e6d9}
+#cards .wrong{background:#fbe9e3;box-shadow:inset 0 0 0 2px #96372f}
+#cards .wrong .badge{background:#96372f}
+#cards .badge svg{width:14px;height:14px}
+#cards .tile:not(.found):not(.wrong){cursor:pointer}
+#cards .idle:has(.pick:enabled:hover){background:#fcf4e5}
+#cards .listen:enabled:hover .disc{box-shadow:0 0 0 2px #2c554b}
+#cards.compact .board{gap:4px}
+#cards.compact .tc-screen{padding:8px 12px 12px}
+#cards.compact .tc-track{margin-top:4px}
+#cards.compact .instruction{margin:2px 0 6px}
+#cards.compact .en{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 44px}
+#cards.compact .listen{width:44px;align-self:center;border-radius:0 11px 11px 0}
+#cards.compact .en .pick{padding:16px 1px 5px 4px}
+#cards.compact .ru .pick{padding:16px 4px 5px}
+#cards.compact .badge{top:4px;left:5px;width:16px;height:16px;bottom:auto}
+#cards.compact .disc{width:30px;height:30px}
+#cards .help-size{text-align:center;background:#fffaf2;padding:14px;border:1px solid #cfa876;border-radius:11px}
+#cards .page{flex:1;min-height:0;overflow:auto;text-align:left;padding:4px 2px 12px;scrollbar-color:#ad906b transparent;scrollbar-width:thin}
+#cards .page-title{text-align:center;font-size:24px;line-height:30px;margin:22px 0 16px}
+#cards .surface{border-radius:16px;background:#fffaf2;border:1px solid #e7cdb1;padding:16px;margin:12px 0}
+#cards .surface h3{margin:0 0 8px;font-size:18px}
+#cards .stat{display:flex;justify-content:space-between;padding:6px 0;gap:8px}
+#cards .stat strong{white-space:nowrap}
+#cards .detail{padding:7px 0;border-top:1px solid #ecdec8}
+#cards .detail summary{cursor:pointer;min-height:44px;font-weight:600}
+#cards .detail small{display:block;color:#635957;font:400 15px/21px "Segoe UI",sans-serif}
+#cards .explain{display:block;color:#635957;font:400 15px/21px "Segoe UI",sans-serif;margin-top:8px}
+#cards .subtle{font-size:16px;text-align:center;color:#635957}
+#cards .action{width:100%;min-height:48px;display:grid;place-items:center;background:var(--tc-green);color:var(--tc-ivory);font:600 16px/20px "Segoe UI",sans-serif;border-radius:11px;padding:8px 12px;margin:12px 0 0}
+#cards .secondary{color:var(--tc-green);background:#fffaf2;border:1px solid var(--tc-green)}
+#cards .foot{flex-shrink:0}
+#cards .sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+#cards.no-motion .tc-track i,#cards.no-motion .tile{transition:none}
+@media(max-width:700px){
+ main{display:block;padding:0 0 16px}
+ #cards .tc-screen,#cards.compact .tc-screen{height:min(100dvh,840px);border-radius:0;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ aside{max-width:430px;margin:auto;padding:22px 16px}
+}
+#cards .memory-slot{display:flex;align-items:center;justify-content:center;flex:none;margin-top:12px;height:72px;width:100%}
+#cards .memory-slot .answer-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+#cards .answer-row .action{margin:0;padding:6px;min-height:48px}
+#cards .memory-slot .explanation{display:flex;align-items:center;gap:6px;padding:4px 8px;justify-content:center;width:100%;height:100%;border-radius:11px;background:#e5f1e6;color:#205845}
+#cards .explanation.bad{color:#96372f;background:#fbe9e3}
+#cards .explanation.neutral{background:#fffaf2;color:#2c554b}
+#cards .explanation .verdict{font-weight:600;line-height:20px;flex:1}
+#cards .explanation .relation{color:#25243a;display:block;font:400 16px/19px "Segoe UI",sans-serif;text-wrap:balance}
+#cards .explanation .ack{font-size:15px;padding:6px 9px}
+#cards .timer{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;color:#2c554b}
+#cards .timer b{font-size:22px;font-variant-numeric:tabular-nums}
+#cards .timer svg{width:26px;height:26px}
+#cards .tile.covered{display:grid;grid-template-columns:1fr;grid-template-rows:1fr;background:linear-gradient(135deg,#346356,#21493f);box-shadow:inset 0 0 0 1px #194139,0 2px 2px #6842241c}
+#cards .covered .pick{position:relative;padding:0!important;color:#f6e1aa;display:grid;place-items:center}
+#cards .covered .pick:after{content:"";position:absolute;inset:5px;border:1px solid #e6d39e75;border-radius:7px;pointer-events:none}
+#cards .covered .pick:enabled:hover{background:#f6e1aa17}
+#cards .covered .pick:focus-visible{outline-color:#fffaf2}
+#cards .covered .pick svg{width:32px;height:32px}
+#cards .tile .pick:disabled,#cards .tile .pick[aria-disabled=true]{cursor:default}
+#cards .tile.preview{cursor:default}
+#cards .intro{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:12px}
+#cards .intro .page-title{margin:12px 0}
+#cards .intro p{margin:6px 0;font-size:17px;line-height:24px;text-wrap:balance;max-width:29ch}
+#cards .intro .next-label{font-size:15px;color:#635957}
+#cards .intro .reward{font-size:21px;color:#205845;font-weight:700}
+#cards .sample-cards{display:flex;gap:0;justify-content:center;margin:26px 0 18px}
+#cards .mini{display:grid;place-items:center;width:80px;height:104px;color:#f6e1aa;background:#2c554b;border-radius:10px;border:3px solid #2c554b;box-shadow:inset 0 0 0 1px #e6d39eaa,0 4px 5px #6b421532;transform:rotate(-12deg)}
+#cards .mini+ .mini{margin-left:-17px;transform:rotate(11deg) translateY(-5px)}
+#cards .mini svg{width:37px;height:37px}
+#cards .intro .tiny{font-size:15px;color:#635957}
+#cards .intro .action{margin-top:24px}
+#cards .page.intro-page{height:100%;flex:auto}
+#cards .instruction{min-height:48px}
+#cards.compact .memory-slot{margin-top:8px;height:68px}
+#cards.compact .badge{top:3px;left:4px}
+#cards.compact.tiny .pick{padding-top:12px;padding-bottom:2px}
+#cards.compact.tiny .en .pick{padding-top:12px;padding-bottom:2px}
+#cards.compact.tiny .task{font-size:17px;line-height:22px}
+#cards.compact.tiny .instruction{margin-top:0;margin-bottom:4px}
+#cards .memory-slot .ack:focus-visible{outline-offset:1px}
+#cards .summary-label{font-weight:600;color:#2c554b}
+</style>
+</head>
+<body>
+<main>
+<div id="cards" role="region" aria-label="Тренажёр слов">
+ <div class="tc-screen">
+  <header class="tc-header">
+   <button type="button" class="pause" aria-label="Пауза"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3L17 17M3 17L17 3"/></svg></button>
+   <strong>Запомни пары</strong><span></span>
+  </header>
+  <div class="tc-track" aria-hidden="true"><i></i></div>
+
+  <div class="instruction">
+   <h2 tabindex="-1" class="task" aria-live="polite"></h2>
+   <button type="button" class="ack" hidden>Понятно</button>
+  </div>
+  <div class="board" role="group" aria-label="Пять пар. Английские карточки слева, русские справа"></div>
+  <div class="memory-slot" hidden></div>
+  <p class="help-size" role="status" hidden>Увеличь высоту окна или поверни экран вертикально, чтобы увидеть все пять пар.</p>
+  <div class="sr" role="status"></div>
+  <div class="page" hidden></div>
+  <div class="foot"></div>
+ </div>
+</div>
+<aside aria-label="Настройки демонстрации">
+ <div class="brand">LIVE IN TOWN</div>
+ <h1>Запомни пары</h1>
+ <p>Запомните позиции, затем откройте по одной карточке в каждой колонке. Оцените, подходит ли перевод. Время на поиск не ограничено.</p>
+ <label>Режим нового раунда
+ <select id="route">
+  <option value="memory">Запомни пары</option>
+  <option value="both">Найди пары → Запомни пары</option>
+ </select></label>
+ <button type="button" id="start">Новый раунд</button>
+ <label><input id="manual" type="checkbox">Закрывать пояснения вручную</label>
+ <label><input id="motion" type="checkbox" checked>Анимации</label>
+ <label><input id="fault" type="checkbox">Проверить сбой озвучки</label>
+ <p id="voiceInfo"></p>
+ <p id="storageInfo">Раскладка и результаты сохраняются только в этом браузере, отдельно от игры.</p>
+</aside>
+</main>
+<template id="notebook"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="23" height="28" rx="3"/><path d="M12 5v26M4 10h5M4 18h5M4 26h5M16 19h9M16 23h6"/><path d="M19 4h6v10l-3-2.5L19 14Z" fill="currentColor" stroke="none"/></svg></template>
+<template id="speaker"><span class="disc"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15.5 8Q19.5 12 15.5 16M18.5 5Q25 12 18.5 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="arc" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="100" stroke-dashoffset="60"/></svg></span></template>
+
+<script type="application/json" id="items">
+[
+  {
+    "id": "cinnamon",
+    "en": "cinnamon",
+    "ru": "корица",
+    "quest": 42,
+    "node": 136,
+    "answer": 56
+  },
+  {
+    "id": "honey",
+    "en": "honey",
+    "ru": "мёд",
+    "quest": 42,
+    "node": 138,
+    "answer": 62
+  },
+  {
+    "id": "apple-pie",
+    "en": "apple pie",
+    "ru": "яблочный пирог",
+    "quest": 12,
+    "node": 64,
+    "answer": null
+  },
+  {
+    "id": "oven",
+    "en": "oven",
+    "ru": "духовка",
+    "quest": 13,
+    "node": 82,
+    "answer": null
+  },
+  {
+    "id": "black-tea",
+    "en": "black tea",
+    "ru": "чёрный чай",
+    "quest": 42,
+    "node": 142,
+    "answer": null
+  }
+]
+</script>
+<script>
+"use strict";
+(()=>{
+const q=selector=>document.querySelector(selector);
+const root=q("#cards"),screen=q(".tc-screen"),task=q(".task"),board=q(".board"),ack=q(".ack"),page=q(".page"),foot=q(".foot"),status=q(".sr");
+const items=JSON.parse(q("#items").textContent),dictionary=new Map(items.map(item=>[item.id,item]));
+const storageKey="live-in-town.demo.memory-pairs.v1",settingsKey=storageKey+".settings";
+const synth=window.speechSynthesis,reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const slot=q(".memory-slot"),route=q("#route");
+const title="Выбери слово и его перевод",second="Найди пару для этой карточки";
+let mode="",prev="",run=null,voice=null,timer=null,expiry=0,notice="",focusBefore=null,frame=0,pulse=0;
+const button=(text,action,cl="action")=>{
+ const b=el("button",cl,text);b.type="button";b.onclick=action;return b;
+};
+function el(tag,cl="",text){
+ const x=document.createElement(tag);x.className=cl;
+ if(text!==undefined)x.textContent=text;
+ return x;
+}
+
+// План поля и результаты хранят только идентификаторы значений.
+function shuffle(ids){
+ const order=[...ids];
+ for(let i=order.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];
+ }
+ return order;
+}
+// Если это второе поле, ни одна карточка не остаётся на прежней строке.
+function changedOrder(ids,prior){
+ if(!prior)return shuffle(ids);
+ for(let attempt=0;attempt<24;attempt++){
+  const order=shuffle(ids);
+  if(order.every((id,i)=>prior[i]!==id))return order;
+ }
+ return prior.slice(1).concat(prior[0]);
+}
+function createField(memory,first=null){
+ const ids=items.map(x=>x.id);
+ if(ids.length!==5||dictionary.size!==5||["en","ru"].some(side=>
+  new Set(items.map(x=>x[side].trim().toLowerCase().replaceAll("ё","е"))).size!==5
+ ))throw Error("Для поля нужны пять однозначных пар");
+ return {memory,first,en:changedOrder(ids,first?.en),ru:changedOrder(ids,first?.ru),
+  pick:null,candidate:null,found:[],errors:[],pending:null,finished:false,early:false,between:false};
+}
+function allowed(field,side,id){
+ if(field.finished||field.between||field.pending||field.candidate)return false;
+ if(field.found.some(x=>x.id===id)||!field[side].includes(id))return false;
+ return !field.memory||field.pick?.side!==side||field.pick.id===id;
+}
+function select(field,side,id){
+ if(!allowed(field,side,id))return "ignored";
+ const a=field.pick;
+ if(!a||side===a.side){
+  field.pick=a?.id===id?null:{side,id};
+  return field.pick?"picked":"cleared";
+ }
+ field.pick=null;
+ const event={en:side==="en"?id:a.id,ru:side==="ru"?id:a.id};
+ if(field.memory){
+  field.candidate=event;
+  return "judge";
+ }
+ if(a.id!==id){
+  field.errors.push(event);
+  field.pending={kind:"miss",index:field.errors.length-1,remaining:900};
+  return "miss";
+ }
+ const last=field.found.length===4;
+ field.found.push({id,obvious:last});
+ if(last)field.pending={kind:"complete",remaining:500};
+ return "found";
+}
+// Открытие двух карточек само по себе никогда не вызывает эту функцию.
+function judge(field,yes){
+ if(!field.memory||!field.candidate||field.pending||field.finished)return false;
+ const pair=field.candidate;
+ const match=pair.en===pair.ru;
+ const kind=match?(yes?"found":"rejected"):(yes?"accepted":"different");
+ if(kind==="found")field.found.push({id:pair.en,obvious:field.found.length===4});
+ if(yes!==match)field.errors.push({...pair,kind});
+ field.pending={kind,remaining:kind==="rejected"?2500:1500};
+ return true;
+}
+function report(field){
+ const done=new Set(field.found.map(x=>x.id));
+ const errors=field.errors.filter(e=>done.has(e.en)||done.has(e.ru));
+ const review=field.found.map(({id})=>({id,count:errors.filter(e=>e.en===id||e.ru===id).length})).filter(x=>x.count);
+ return {total:done.size,obvious:field.found.filter(x=>x.obvious).length,errors:errors.length,review};
+}
+function read(key){
+ try{return JSON.parse(localStorage.getItem(key))}catch{return null}
+}
+function persist(key,value){
+ try{if(value)localStorage.setItem(key,JSON.stringify(value));else localStorage.removeItem(key)}
+ catch{q("#storageInfo").textContent="Браузер ограничил сохранение. Демонстрация работает до закрытия страницы."}
+}
+function restore(){
+ const x=read(storageKey);
+ if(!x||!Array.isArray(x.found)||!Array.isArray(x.errors))return null;
+ if(!["en","ru"].every(side=>Array.isArray(x[side])&&x[side].length===5&&new Set(x[side]).size===5&&x[side].every(id=>dictionary.has(id))))return null;
+ return x;
+}
+let s=restore();
+if(s)route.value=s.first||!s.memory?"both":"memory";
+function save(){persist(storageKey,s)}
+const pref=read(settingsKey);
+q("#motion").checked=pref?.motion??true;
+q("#manual").checked=pref?.manual??false;
+function settings(){
+ root.classList.toggle("no-motion",reduced.matches||!q("#motion").checked);
+}
+function changeSettings(){
+ freeze();settings();
+ persist(settingsKey,{manual:q("#manual").checked,motion:q("#motion").checked});
+ if(mode==="game"){paint();arm();save()}
+}
+q("#manual").onchange=q("#motion").onchange=changeSettings;
+reduced.addEventListener("change",settings);settings();
+
+function stopVoice(){
+ if(!run)return;
+ const old=run;run=null;clearTimeout(old.limit);
+ old.b.classList.remove("playing");synth?.cancel();
+}
+function voices(){
+ const list=synth?synth.getVoices().filter(v=>v.localService&&/^en[-_]/i.test(v.lang)):[];
+ voice=list.find(v=>v.lang==="en-US")||list[0]||null;
+ q("#voiceInfo").textContent=voice?"В демонстрации текст читает локальный голос "+voice.name+".":"Локальный английский голос недоступен. Поле можно пройти без звука.";
+ if(mode==="game")board.querySelectorAll(".listen").forEach(b=>b.disabled=!voice||!!(s.pending&&s.pending.kind!=="preview"));
+}
+function listen(id,b){
+ if(mode!=="game"||s.pending&&s.pending.kind!=="preview"||!voice)return;
+ stopVoice();notice="";updateTask();
+ const fail=()=>{
+  stopVoice();notice="Нет звука. Попробуй ещё раз";updateTask();
+ };
+ if(q("#fault").checked||!window.SpeechSynthesisUtterance){fail();return}
+ const utter=new SpeechSynthesisUtterance(dictionary.get(id).en);
+ utter.voice=voice;utter.lang=voice.lang;utter.rate=.9;
+ const active=run={utter,b};
+ active.limit=setTimeout(()=>{if(run===active)fail()},18000);
+ utter.onstart=()=>{if(run===active)b.classList.add("playing")};
+ utter.onend=()=>{if(run===active)stopVoice()};
+ utter.onerror=()=>{if(run===active)fail()};
+ try{synth.speak(utter)}catch{fail()}
+}
+voices();
+synth?.addEventListener("voiceschanged",voices);
+q("#fault").onchange=()=>{notice="";if(mode==="game")updateTask()};
+
+
+function freeze(){
+ cancelAnimationFrame(frame);frame=0;
+ clearInterval(pulse);pulse=0;
+ if(timer===null)return;
+ clearTimeout(timer);timer=null;
+ if(s?.pending)s.pending.remaining=Math.max(0,expiry-performance.now());
+}
+function remaining(){
+ return timer!==null?Math.max(0,expiry-performance.now()):s.pending?.remaining||0;
+}
+function tick(){
+ const value=slot.querySelector(".timer b");
+ if(value)value.textContent=Math.max(1,Math.ceil(remaining()/1000));
+}
+function manual(){
+ return q("#manual").checked&&s.pending&&!["complete","preview"].includes(s.pending.kind);
+}
+function arm(){
+ if(mode!=="game"||!s.pending||timer!==null||frame||board.hidden||manual()||document.hidden)return;
+ const pending=s.pending;
+ // Отсчёт запускается после первого полностью отрисованного кадра.
+ frame=requestAnimationFrame(()=>{
+  frame=requestAnimationFrame(()=>{
+   frame=0;
+   if(mode!=="game"||s.pending!==pending||board.hidden||manual()||document.hidden)return;
+   expiry=performance.now()+pending.remaining;
+   timer=setTimeout(()=>{if(s.pending===pending)settle()},pending.remaining);
+   if(pending.kind==="preview"){tick();pulse=setInterval(tick,70)}
+  });
+ });
+}
+function settle(){
+ if(mode!=="game"||!s.pending)return;
+ freeze();stopVoice();notice="";
+ const kind=s.pending.kind;
+ const refocus=ack===document.activeElement||slot.contains(document.activeElement)||kind==="preview";
+ s.pending=null;s.candidate=null;
+ if(s.found.length===5){
+  if(!s.memory){s.between=true;save();panel("between")}else finish();
+  return;
+ }
+ save();paint(true);
+ if(refocus)focusNext();
+}
+ack.onclick=()=>{if(mode==="game"&&manual())settle()};
+function updateTask(){
+ const kind=s.pending?.kind;
+ let message;
+ if(!s.memory)message=kind==="miss"?"Не совпадают":kind?"Все пары найдены":s.pick?second:title;
+ else if(kind==="preview")message="Запомни расположение карточек";
+ else if(kind)message=s.found.length===5?"Все пары найдены":"Результат выбора";
+ else if(s.candidate)message="Реши, подходит ли перевод";
+ else if(s.pick)message="Открой карточку в другой колонке";
+ else message="Открой любую карточку";
+ message=notice||message;
+ if(task.textContent!==message)task.textContent=message;
+ q(".instruction").classList.toggle("miss",kind==="miss");
+ ack.hidden=!(kind==="miss"&&manual());
+}
+function mark(type){
+ const symbols={
+  selected:'<circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/>',
+  found:'<path d="M3 8l3.2 3.2L13 4.5"/>',
+  wrong:'<path d="m4 4 8 8M12 4l-8 8"/>'
+ };
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ for(const [k,v] of Object.entries({viewBox:"0 0 16 16",fill:"none",stroke:"currentColor","stroke-width":2.2,"stroke-linecap":"round","stroke-linejoin":"round"}))svg.setAttribute(k,v);
+ svg.innerHTML=symbols[type];return svg;
+}
+
+function showSlot(){
+ slot.replaceChildren();
+ slot.hidden=!s.memory||board.hidden;
+ if(!s.memory)return;
+ const kind=s.pending?.kind;
+ if(kind==="preview"){
+  const clock=el("div","timer");
+  clock.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>Осталось</span><b>5</b><span>с</span>';
+  clock.setAttribute("role","timer");slot.append(clock);tick();return;
+ }
+ if(!s.candidate)return;
+ if(!kind){
+  const row=el("div","answer-row");
+  row.append(button("Совпадают",()=>assess(true),"action secondary yes"),button("Не совпадают",()=>assess(false),"action secondary no"));
+  slot.append(row);return;
+ }
+ const bad=kind==="accepted"||kind==="rejected";
+ const labels={found:"Пара найдена",different:"Верно, это разные слова",accepted:"Это разные слова",rejected:"Это пара"};
+ const feedback=el("div","explanation"+(bad?" bad":kind==="different"?" neutral":""));
+ const verdict=el("div","verdict",(bad?"✕ ":"✓ ")+labels[kind]);
+ if(kind==="rejected"){
+  const x=dictionary.get(s.candidate.en);
+  verdict.append(el("span","relation",x.en+" — "+x.ru));
+ }
+ feedback.append(verdict);
+ if(manual())feedback.append(button("Понятно",settle,"ack"));
+ slot.append(feedback);
+ status.textContent=verdict.innerText;
+}
+function visible(side,id){
+ return !s.memory||s.pending?.kind==="preview"||s.found.some(x=>x.id===id)||
+  (s.pick?.side===side&&s.pick.id===id)||s.candidate?.[side]===id;
+}
+function renderTile(node,side,index,animate){
+ const id=s[side][index],open=visible(side,id),old=node.classList.contains("covered");
+ const found=s.found.some(x=>x.id===id),picked=s.pick?.side===side&&s.pick.id===id;
+ const wrong=s.pending?.kind==="miss"&&s.errors[s.pending.index][side]===id;
+ const type=!open?"covered":found?"found":picked||s.candidate?.[side]===id?"selected":wrong?"wrong":s.pending?"preview":"idle";
+ const label=side==="en"?"Английская":"Русская";
+ const x=dictionary.get(id);
+ node.className="tile "+side+" "+type;
+ node.replaceChildren();
+ const b=button("",()=>choose(side,id,b),"pick");
+ node.append(b);
+ b.setAttribute("aria-disabled",String(!allowed(s,side,id)));
+ if(!open){
+  b.append(q("#notebook").content.cloneNode(true));
+  b.setAttribute("aria-label",label+" карточка "+(index+1)+", закрыта");
+ }else{
+  const text=el("span","",x[side]);text.lang=side;b.append(text);
+  if(x[side].includes(" "))b.classList.add("phrase");
+  b.setAttribute("aria-label",x[side]+(found?". Пара найдена":wrong?". Не совпадает":""));
+  b.setAttribute("aria-pressed",String(type==="selected"));
+  if(side==="en"){
+   const sound=button("",()=>listen(id,sound),"listen");
+   sound.setAttribute("aria-label",voice?"Прослушать "+x.en:"Озвучка недоступна. "+x.en);
+   sound.disabled=!voice||!!(s.pending&&s.pending.kind!=="preview");
+   sound.append(q("#speaker").content.cloneNode(true));node.append(sound);
+  }
+  if(["found","selected","wrong"].includes(type)){
+   const badge=el("span","badge");badge.setAttribute("aria-hidden","true");badge.append(mark(type));node.append(badge);
+  }
+ }
+ b.disabled=found;
+ node.onclick=e=>{if(e.target===node&&!b.disabled)choose(side,id,b)};
+ if(animate&&s.memory&&old===open&&!root.classList.contains("no-motion")){
+  node.getAnimations().forEach(a=>a.cancel());
+  node.animate([{transform:"perspective(650px) rotateY("+(open?-86:86)+"deg)"},{transform:"perspective(650px) rotateY(0deg)"}],{duration:160,easing:"ease-out"});
+ }
+}
+function paint(animate=false){
+ stopVoice();
+ q(".tc-header strong").textContent=s.memory?"Запомни пары":"Найди пары";
+ const total=s.first||!s.memory?10:5,progress=(s.first?5:0)+s.found.length;
+ q(".tc-header span").textContent=progress+"/"+total;
+ q(".tc-track i").style.width=(progress*100/total)+"%";
+ updateTask();
+ for(const node of board.children)renderTile(node,node.dataset.side,Number(node.dataset.index),animate);
+ showSlot();
+}
+function focusNext(){
+ const b=board.querySelector('.pick[aria-disabled="false"]');
+ (b||task).focus({preventScroll:true});
+}
+function choose(side,id,b){
+ if(mode!=="game"||board.hidden)return;
+ const keyboard=b.matches(":focus-visible");
+ const outcome=select(s,side,id);
+ if(outcome==="ignored")return;
+ notice="";save();paint(true);
+ if(outcome==="found")status.textContent="Пара найдена. "+s.found.length+" из 5.";
+ else if(outcome==="picked")status.textContent="Выбрано — "+dictionary.get(id)[side];
+ else if(outcome==="judge")status.textContent=dictionary.get(s.candidate.en).en+" и "+dictionary.get(s.candidate.ru).ru;
+ else status.textContent="";
+ if(outcome==="miss"&&!ack.hidden)ack.focus({preventScroll:true});
+ else if(keyboard){
+  if(outcome==="judge")q(".yes").focus({preventScroll:true});
+  else if(outcome==="picked"||outcome==="cleared")board.querySelector('[data-side="'+side+'"][data-index="'+s[side].indexOf(id)+'"] .pick').focus({preventScroll:true});
+  else focusNext();
+ }
+ arm();
+}
+function assess(yes){
+ if(mode!=="game"||!judge(s,yes))return;
+ notice="";save();paint();
+ const close=slot.querySelector(".ack");
+ if(close)close.focus({preventScroll:true});else task.focus({preventScroll:true});
+ arm();
+}
+function measure(){
+ if(mode!=="game")return;
+ const blocked=board.hidden;
+ board.hidden=false;slot.hidden=!s.memory;q(".help-size").hidden=true;
+ root.classList.toggle("tiny",screen.clientHeight<560);
+ root.classList.toggle("compact",screen.clientHeight<(s.memory?712:624)||screen.clientWidth<350);
+ // Проверяем все десять подписей независимо от текущей стороны карточек.
+ const probe=el("div","board");probe.setAttribute("aria-hidden","true");probe.inert=true;
+ probe.style.cssText="visibility:hidden;position:absolute;left:0;top:0;pointer-events:none";
+ for(const item of items)for(const side of ["en","ru"]){
+  const cell=el("div","tile "+side),b=el("div","pick"+(item[side].includes(" ")?" phrase":""));
+  b.append(el("span","",item[side]));cell.append(b);probe.append(cell);
+ }
+ screen.append(probe);
+ function fits(){
+  probe.style.width=board.clientWidth+"px";probe.style.height=board.clientHeight+"px";
+  return [...probe.querySelectorAll(".pick")].every(b=>{
+   const label=b.firstElementChild,styles=getComputedStyle(b);
+   return b.clientHeight>=44&&label.scrollWidth<=label.clientWidth+1&&label.offsetHeight<=b.clientHeight-parseFloat(styles.paddingTop)-parseFloat(styles.paddingBottom)+1;
+  });
+ }
+ if(!fits())root.classList.add("compact");
+ const ok=fits();probe.remove();
+ board.hidden=!ok;slot.hidden=!ok||!s.memory;q(".help-size").hidden=ok;
+ if(!ok){freeze();stopVoice();save()}else if(blocked)arm();
+}
+new ResizeObserver(measure).observe(screen);
+function switchView(name){
+ if(mode==="game"){freeze();stopVoice();save()}
+ mode=name;notice="";status.textContent="";
+ board.replaceChildren();page.replaceChildren();foot.replaceChildren();slot.replaceChildren();slot.hidden=true;
+ page.className="page";page.scrollTop=0;page.hidden=name==="game";
+ q(".help-size").hidden=true;
+ for(const e of [board,q(".tc-header"),q(".tc-track"),q(".instruction")])e.hidden=name!=="game";
+}
+function game(){
+ if(s.between){panel("between");return}
+ switchView("game");
+ for(let i=0;i<5;i++)for(const side of ["en","ru"]){
+  const node=el("div","tile");node.dataset.side=side;node.dataset.index=i;board.append(node);
+ }
+ paint();measure();arm();
+ const target=focusBefore&&board.querySelector('[data-side="'+focusBefore.side+'"][data-index="'+focusBefore.index+'"] .'+focusBefore.control+':enabled');
+ focusBefore=null;
+ (!ack.hidden?ack:slot.querySelector(".ack")||target||task).focus({preventScroll:true});
+}
+function start(memory=route.value==="memory",first=null){
+ if(mode==="game")switchView("home");
+ s=createField(memory,first);
+ if(memory)s.pending={kind:"preview",remaining:5000};
+ save();focusBefore=null;game();
+}
+function intro(between){
+ page.classList.add("intro-page");
+ const box=el("div","intro"),graphic=el("div","sample-cards");
+ if(between){
+  box.append(el("p","reward","Все пары найдены!"),el("p","tiny","5/10 · Следующее упражнение"));
+ }
+ for(let i=0;i<2;i++){
+  const mini=el("div","mini");mini.append(q("#notebook").content.cloneNode(true));graphic.append(mini);
+ }
+ const title=el("h2","page-title","Запомни пары");title.tabIndex=-1;
+ box.append(graphic,title,el("p","","У тебя будет 5 секунд, чтобы запомнить расположение карточек."));
+ if(!between)box.append(el("p","tiny","Затем открой по одной карточке в каждой колонке и проверь перевод."));
+ box.append(button("Начать",()=>start(true,between?s:null),"action begin"));
+ page.append(box);title.focus({preventScroll:true});
+}
+function summary(){
+ const fields=s.first?[s.first,s]:[s];
+ const completed=new Set(fields.flatMap(field=>field.found.map(x=>x.id)));
+ const total=fields.reduce((n,field)=>n+field.found.length,0);
+ if(s.early)page.append(el("p","subtle","Тренировка завершена досрочно."));
+ if(!total){page.append(el("p","subtle","Нет выполненных заданий"));return}
+ page.append(el("p","subtle","Выполнено заданий — "+total+". Разных слов и выражений — "+completed.size+"."));
+ const review=new Map();
+ for(const field of fields){
+  const result=report(field),name=field.memory?"Запомни пары":"Найди пары";
+  const group=el("section","surface");
+  group.append(el("h3","",name));
+  for(const [text,value] of [["Найдено пар",result.total+" из 5"],["Из них очевидных",result.obvious],["Языковых ошибок",result.errors]]){
+   const row=el("div","stat",text);row.append(el("strong","",value));group.append(row);
+  }
+  page.append(group);
+  for(const problem of result.review){
+   if(!review.has(problem.id))review.set(problem.id,[]);
+   review.get(problem.id).push({name,count:problem.count});
+  }
+ }
+ if(fields.some(f=>f.found.some(item=>item.obvious)))page.append(el("p","subtle","Последняя пара на каждом поле не считается самостоятельным ответом."));
+ if(!review.size)return;
+ const list=el("section","surface");list.append(el("h3","","Что повторить"));
+ for(const [id,reasons] of review){
+  const x=dictionary.get(id),row=el("details","detail"),head=el("summary","",x.en+" — "+x.ru);
+  head.append(el("small","","Ошибка при поиске пары"));row.append(head);
+  for(const r of reasons)row.append(el("p","",r.name+". Языковых ошибок с этой карточкой — "+r.count+"."));
+  list.append(row);
+ }
+ if(review.size>1)list.append(el("small","explain","Одна ошибка может относиться к двум словам. В итоге она учтена один раз."));
+ page.append(list);
+}
+function startRoute(){
+ if(route.value==="both")start(false);
+ else{switchView("intro");s=null;save();panel("intro")}
+}
+function panel(name){
+ switchView(name);
+ if(name==="intro"||name==="between"){intro(name==="between");return}
+ const heading=el("h2","page-title",{pause:"Пауза",home:s&&!s.memory?"Найди пары":"Запомни пары",summary:"Итоги тренировки",replace:"Начать новый раунд?",confirm:"Завершить тренировку?"}[name]);
+ heading.tabIndex=-1;page.append(heading);
+ const note=text=>page.append(el("p","subtle",text));
+ if(name==="pause"){
+  page.append(button("Продолжить тренировку",game),
+   button("Сохранить и выйти",()=>panel("home"),"action secondary"),
+   button("Завершить тренировку",()=>panel("confirm"),"action secondary"));
+ }else if(name==="home"){
+  if(s&&!s.finished){
+   note("Найдено пар на поле — "+s.found.length+" из 5.");
+   page.append(button("Продолжить тренировку",game));
+  }else page.append(button("Начать тренировку",startRoute));
+ }else if(name==="confirm"){
+  note("В итогах останутся только найденные пары.");
+  foot.append(button("Продолжить тренировку",game),button("Завершить тренировку",finish,"action secondary"));
+ }else if(name==="replace"){
+  note("Текущая раскладка и результаты демонстрации будут заменены.");
+  foot.append(button("Вернуться",()=>prev==="game"?game():panel(prev)),button("Начать новый раунд",startRoute,"action secondary"));
+ }else{
+  summary();foot.append(button("Готово",()=>{s=null;save();panel("home")}));
+ }
+ heading.focus({preventScroll:true});
+}
+function finish(){
+ freeze();s.pending=null;s.pick=null;s.candidate=null;s.finished=true;
+ s.early=!s.memory||s.found.length<5;save();panel("summary");
+}
+function pause(){
+ if(mode!=="game")return;
+ const control=document.activeElement,box=control.closest(".tile");
+ focusBefore=box?{...box.dataset,control:control.classList.contains("pick")?"pick":"listen"}:null;
+ panel("pause");
+}
+q(".pause").onclick=pause;
+// Повторное нажатие в месте сменившегося действия не закрывает пояснение.
+slot.addEventListener("click",event=>{
+ if(event.detail>1&&event.target.closest(".ack")){event.preventDefault();event.stopImmediatePropagation()}
+},true);
+route.onchange=()=>{
+ if(mode==="intro"){
+  q(".begin").textContent=route.value==="both"?"Начать с «Найди пары»":"Начать";
+  q(".begin").onclick=()=>start(route.value==="memory");
+ }
+};
+q("#start").onclick=()=>{
+ if(mode==="replace")return;
+ if(s&&!s.finished){prev=mode;panel("replace")}else startRoute();
+};
+document.addEventListener("keydown",event=>{
+ if(event.repeat&&["Enter"," ","Escape"].includes(event.key)){event.preventDefault();return}
+ if(event.key==="Escape"){
+  if(mode==="game")pause();
+  else if(mode==="pause")game();
+ }
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+window.addEventListener("pagehide",()=>{if(mode==="game"){freeze();stopVoice();save()}});
+window.addEventListener("pageshow",event=>{if(event.persisted&&mode==="game")pause()});
+if(s)panel(s.finished?"summary":s.between?"between":"home");else panel("intro");
+})();
+</script>
+</body>
+</html>
