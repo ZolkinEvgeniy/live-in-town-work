@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Русский → английский · Live in Town</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#28283a;background:#ece9df;font:16px/1.45 "Segoe UI",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0}
+button:active{filter:brightness(.93)}
+:focus-visible{outline:3px solid #97581e;outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:815px;margin:auto;padding:20px;display:grid;grid-template-columns: minmax(0,360px) minmax(240px,1fr);gap:40px;align-items:center;min-height:100dvh}
+aside{padding:10px 0;color:#454440;min-width:0}
+aside .brand{font-weight:700;letter-spacing:2px;font-size:12px;color:#2c554b}
+aside h1{font-size:30px;margin:6px 0 16px;line-height:1.2;color:#25243a}
+aside p{font-size:14px;max-width:40ch}
+aside label{display:block;font-size:15px;margin-top:12px}
+aside select,aside button{display:block;width:100%;margin-top:5px;border:1px solid #afafa1;background:#fffaf2;border-radius:10px;padding:10px;font-size:16px;min-height:46px}
+aside button{background:#2c554b;color:#fffaf2;font-weight:600;margin-top:14px}
+aside input{accent-color:#2c554b;width:17px;height:17px;vertical-align:-3px;margin:0 6px 0 0}
+#cards{container-type:inline-size;min-width:0;width:100%;max-width:430px;margin:auto}
+
+
+  #cards .tc-screen {
+    --tc-green:#2c554b; --tc-ink:#25243a; --tc-ivory:#fffaf2;
+    color:var(--tc-ink);text-align:center;font:400 16px/1.35 "Segoe UI",Arial,sans-serif;
+    background:radial-gradient(ellipse at 50% 35%,#fffaf2 4%,transparent 79%),linear-gradient(125deg,#f6dfc9,#ffeed7 52%,#f6dfc9);
+    box-shadow:inset 0 0 0 1px #e2bd98,0 2px #fff9ee,0 3px #d4ae88,0 9px 16px #56371718;
+    border-radius:20px; padding:14px 16px 16px; position:relative; min-height:0px;display:flex;flex-direction:column; box-sizing:border-box
+  }
+  #cards .tc-screen * {box-sizing:border-box}
+  #cards .tc-screen:before {
+    content:"";position:absolute;top:0;left:12%;width:15px;height:20px;
+    background:linear-gradient(90deg,#254a40,#436956 50%,#254a40);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)
+  }
+  #cards .tc-header {display:grid;grid-template-columns:37px minmax(0,1fr) 37px;align-items:center;min-height:32px;font-size:clamp(16px,4.7cqw,18px)}
+  #cards .tc-header strong {font-weight:700;line-height:1.25;text-wrap:balance}
+  #cards .tc-header span {text-align:right;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+  #cards .tc-track {background:#dedac7;height:8px;border-radius:20px;margin-top:8px}
+
+
+ #cards .tc-screen {color-scheme:light;min-height:var(--screen-h,640px);overflow-wrap:anywhere}
+ #cards .tc-header {min-height:44px}
+ #cards .tc-header svg {margin-left:2px}
+ #cards .task {margin:16px 0 12px;font:600 18px/24px "Segoe UI",sans-serif}
+  #cards .paper {background:var(--tc-ivory);border:1px solid #e7cdb1;border-radius:16px;box-shadow:0 2px 3px #8f63461a;position:relative;overflow:hidden;padding:16px;margin-bottom:12px}
+  #cards .ipa {color:#635957;font-size:20px;line-height:26px;margin-top:8px}
+  #cards .action {margin-top:auto;min-height:48px;display:grid;place-items:center;background:var(--tc-green);color:var(--tc-ivory);font:600 16px/20px "Segoe UI",sans-serif;border-radius:11px;padding:8px 12px}
+
+ #cards .disc{display:grid;place-items:center;position:relative;width:64px;height:64px;border-radius:50%;background:var(--tc-green);color:var(--tc-ivory)}
+ #cards .arc{position:absolute;width:100%;height:100%;inset:0;transform:rotate(-90deg);fill:none;stroke:#f6e1aa;stroke-width:3;stroke-linecap:round}
+ #cards .tc-screen [hidden]{display:none}
+ #cards .tc-screen button{appearance:none}
+ #cards .paper{touch-action:pan-y;user-select:none;flex-shrink:0}
+ #cards .voice{background:transparent;display:grid;place-items:center;position:relative;padding:0;margin:16px auto 0;border-radius:50%}
+ #cards .disc{width:52px;height:52px;box-shadow:0 2px 4px #20362631}
+ #cards .voice:active .disc{background:#203f38}
+ #cards .context{border-top:1px solid #e7cdb1;margin-top:12px;padding-top:12px;display:grid;grid-template-columns:1fr 52px;gap:8px 10px;text-align:left;align-items:center}
+ #cards .context .voice{margin:0}
+ #cards .sample{font:400 20px/28px "Segoe UI",sans-serif}
+ #cards .translation{grid-column:1/-1;color:#635957;font:400 17px/24px "Segoe UI",sans-serif;text-wrap:pretty}
+ #cards mark{font-weight:700;color:inherit;background:#f6e1aa;border-radius:3px}
+ #cards.small .task{margin:8px 0}
+ #cards.small .paper{padding:10px 12px}
+ #cards.small .context{margin-top:8px;padding-top:8px}
+ #cards.small .tc-screen{padding-top:8px;padding-bottom:12px}
+ #cards.small .tc-track{margin-top:4px}
+
+#cards .tc-screen{min-height:0;height:clamp(568px,calc(100dvh - 40px),760px);overflow:hidden}
+#cards .tc-header{grid-template-columns:44px 1fr 44px;flex-shrink:0}
+#cards .tc-header span{white-space:nowrap}
+#cards .pause{display:grid;place-items:center;min-height:44px;background:transparent;margin-left:-10px;width:44px}
+#cards .tc-track{flex:none;overflow:hidden}
+#cards .tc-track i{display:block;height:100%;background:#2c554b;border-radius:8px;transition:width 180ms ease-out}
+#cards .task{flex:none;margin:14px 0 12px;min-height:var(--task-height,24px);text-wrap:balance;display:grid;align-items:center}
+#cards .reading{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;margin-bottom:12px}
+#cards .paper{margin:0;overflow-wrap:anywhere;transform-origin:center}
+#cards .voice{background:none}
+#cards .voice:disabled{opacity:.55}
+#cards .voice .arc{visibility:hidden}
+#cards .context{grid-template-columns:minmax(0,1fr) 52px}
+#cards .context.single{grid-template-columns:1fr}
+#cards .context mark{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#cards .task:focus,#cards .page-title:focus{outline:none}
+#cards .action{margin:0;width:100%}
+#cards .secondary{color:#2c554b;background:#fffaf2;border:1px solid #ac977a}
+#cards .foot{display:grid;gap:8px}
+#cards .foot.pair{grid-template-columns:1fr 1fr}
+#cards .notice{font:600 16px/22px "Segoe UI",sans-serif;color:#874227;margin:10px auto 0}
+#cards .page{flex:1;overflow:auto;text-align:left;padding:4px 2px 12px;min-height:0}
+#cards .page-title{text-align:center;font-size:24px;line-height:30px;margin:22px 0 16px}
+#cards .surface{border-radius:16px;background:#fffaf2;border:1px solid #e7cdb1;padding:16px;margin:12px 0}
+#cards .surface h3{margin:0 0 8px;font-size:18px}
+#cards .stat{display:flex;justify-content:space-between;padding:6px 0;gap:8px}
+#cards .detail{padding:7px 0;border-top:1px solid #ecdec8}
+#cards .detail small{display:block;color:#635957;font-size:15px}
+#cards .subtle{font-size:16px;text-align:center;color:#635957}
+#cards .page .action{margin-top:12px}
+#cards .page[hidden],#cards .tc-screen>*[hidden]{display:none}
+#cards.small .task{margin:8px 0}
+#cards.small .tc-track{margin-top:4px}
+#cards.small .paper{padding:12px}
+#cards.small .reading{margin-bottom:8px}
+#cards.small .tc-screen{padding-top:8px}
+#cards.no-motion .tc-track i{transition:none}
+@media(max-width:700px){
+ main{display:block;padding:0 0 16px}
+ #cards .tc-screen{height:min(100dvh,840px);border-radius:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ aside{max-width:430px;margin:auto;padding:22px 16px}
+}
+#cards .reading{margin-top:0;padding:0 0 2px;scrollbar-color:#ad906b transparent}
+#cards .primary{font-weight:700;line-height:46px}
+#cards .task{margin:16px 0 12px}
+#cards .paper{touch-action:pan-y}
+#cards .choices{margin-top:16px;display:grid;gap:8px}
+#cards .option{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:stretch;min-height:48px;border-radius:11px;background:#fffaf2;box-shadow:inset 0 0 0 1px #cfa876;position:relative}
+#cards .choice,#cards .listen{min-height:48px;display:flex;align-items:center;background:transparent;color:#25243a;min-width:0}
+#cards .choice{font:600 18px/24px "Segoe UI",sans-serif;text-align:left;padding:10px 24px 10px 13px;border-radius:11px 0 0 11px;overflow-wrap:anywhere;position:relative}
+#cards .listen{justify-content:center;position:relative;width:48px;border-radius:0 11px 11px 0;color:#2c554b;padding:0}
+#cards .listen:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:#cdbb9e}
+#cards .listen .disc{background:transparent;color:inherit;width:36px;height:36px;box-shadow:none}
+#cards .listen .disc svg:first-child{width:20px;height:20px}
+#cards .listen .arc{visibility:hidden}
+#cards .listen.playing .disc{background:#2c554b;color:#fffaf2}
+#cards .listen.playing .arc{visibility:visible}
+#cards .listen:disabled{color:#736e66}
+#cards .choice:enabled:hover,#cards .listen:enabled:hover,#cards .secondary:enabled:hover{background:#e5eee7}
+#cards .choice:focus-visible,#cards .listen:focus-visible,#cards .voice:focus-visible{outline-offset:-3px}
+#cards:not(.no-motion) .option{transition:background-color 120ms,box-shadow 120ms}
+#cards .option.wrong{background:#fbe9e3;box-shadow:inset 0 0 0 2px #96372f}
+#cards .wrong .choice:after{content:"×";color:#96372f;font-size:23px;position:absolute;right:7px;top:50%;transform:translateY(-50%)}
+#cards .option.excluded{background:#e4ddcf;box-shadow:inset 0 0 0 1px #ccc0ae}
+#cards .excluded .choice{color:#696258}
+#cards .cut{align-self:center;text-align:center;color:#62594c;font:600 13px/18px "Segoe UI",sans-serif}
+#cards .right{border-radius:11px;background:#e5f1e6;box-shadow:inset 0 0 0 2px #205845}
+#cards .right:after{content:"✓";position:absolute;right:7px;color:#205845}
+#cards .pairs:not(:empty){margin-top:12px;padding:9px 13px;border-radius:11px;text-align:left;background:#fffaf2;box-shadow:inset 0 0 0 1px #e7cdb1}
+#cards .pairs p{margin:0;font:400 17px/24px "Segoe UI",sans-serif;overflow-wrap:anywhere}
+#cards .pairs p+p{margin-top:5px}
+#cards .pairs h3{margin:1px 0 5px;color:#635957;font:600 15px/20px "Segoe UI",sans-serif}
+#cards .pairs b{font-weight:600}
+#cards .pairs .meaning-ru{color:#635957}
+#cards .required{font:400 18px/26px "Segoe UI",sans-serif;color:#25243a;margin-top:12px;text-align:left}
+#cards .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#cards button:disabled{cursor:default;opacity:1}
+#cards .secondary{color:#2c554b;border-color:#2c554b;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px}
+#cards .secondary:disabled{background:#dedbce;color:#625f56;border-color:#b9b29f;box-shadow:none}
+#cards .secondary svg{flex:none}
+#cards .foot{gap:10px}
+#cards .foot.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cards .voice.playing .arc{visibility:visible}
+#cards .report{margin:12px 0;border-radius:12px;padding:12px;color:#205845;background:#e5f1e6}
+#cards .report.book{color:#624819;background:#fcf0cf}
+#cards .report h2,#cards .feedback{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font:600 18px/24px "Segoe UI",sans-serif}
+#cards .report h2:focus{outline:none}
+#cards .report svg{flex:none}
+#cards .report p{color:#635957;margin:4px 0 0;font:400 16px/22px "Segoe UI",sans-serif}
+#cards .feedback:not(:empty){padding:6px 8px;border-radius:10px;margin-bottom:8px;flex-shrink:0;background:#fbe9e3;color:#96372f}
+#cards .feedback:empty{display:none}
+#cards .meaning{color:#635957;margin-top:8px;font:400 18px/26px "Segoe UI",sans-serif}
+#cards .context{margin-top:16px;padding-top:16px}
+#cards .info{color:#635957;margin:4px 0 0;font:400 16px/22px "Segoe UI",sans-serif;text-align:left}
+#cards .detail summary{cursor:pointer;min-height:44px;padding:6px 0;font-weight:600}
+#cards .detail small{padding-bottom:6px}
+#cards .stat{align-items:center}
+#cards .page p{margin:10px 0}
+#cards.small .task{margin:8px 0}
+#cards.small .choices{margin-top:10px;gap:6px}
+#cards.small .voice{margin-top:8px}
+#cards.small .context .voice{margin-top:0}
+#cards.small .reading{margin-bottom:8px}
+#cards.small .ipa{margin-top:4px}
+#cards.small .feedback:not(:empty){margin-bottom:4px;padding:4px 6px}
+#cards .reading:focus-visible{outline-offset:-2px}
+#cards .reading .voice .disc{overflow:hidden}
+#cards .reading .voice:focus-visible{outline-color:#f6e1aa}
+#cards .tc-header strong{font-size:clamp(16px,4.7cqw,18px)}
+@container (max-width:340px){#cards .secondary{padding:8px 4px;gap:4px}#cards .tc-header strong{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<div id="cards" role="region" aria-label="Тренажёр слов">
+ <div class="tc-screen">
+  <header class="tc-header">
+   <button type="button" class="pause" aria-label="Пауза"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3L17 17M3 17L17 3"/></svg></button>
+   <strong>Русский → английский</strong><span></span>
+  </header>
+  <div class="tc-track" aria-hidden="true"><i></i></div>
+  <h2 tabindex="-1" class="task"></h2>
+  <div class="reading">
+   <div class="report" hidden></div>
+   <div class="paper"></div>
+   <div class="choices" role="group" aria-label="Варианты перевода"></div>
+   <div class="pairs" aria-live="polite"></div>
+  </div>
+  <div class="sr" role="status"></div>
+  <div class="feedback" aria-live="polite"></div>
+  <div class="page" hidden></div>
+  <div class="foot"></div>
+ </div>
+</div>
+<aside aria-label="Настройки демонстрации">
+ <div class="brand">LIVE IN TOWN</div>
+ <h1>Русский → английский</h1>
+ <p>Выберите английский перевод. Динамик справа читает вариант вслух. Подсказка 50/50 оставляет два ответа.</p>
+ <button type="button" id="start">Начать новый раунд</button>
+ <label><input id="swipes" type="checkbox" checked>Свайп на экране результата</label>
+ <label><input id="motion" type="checkbox" checked>Анимации</label>
+ <label><input id="fault" type="checkbox">Проверить сбой озвучки</label>
+ <p id="voiceInfo"></p>
+ <p id="storageInfo">Ответы сохраняются только в этом браузере, отдельно от игры.</p>
+</aside>
+</main>
+<template id="speaker"><span class="disc"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15.5 8Q19.5 12 15.5 16M18.5 5Q25 12 18.5 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="arc" aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="100" stroke-dashoffset="60"/></svg></span></template>
+
+<script type="application/json" id="items">
+[
+  {
+    "id": "cinnamon",
+    "en": "cinnamon",
+    "ru": "корица",
+    "ipa": "/ˈsɪnəmən/",
+    "quest": 42,
+    "node": 136,
+    "answer": 56,
+    "example": "Hi. Do you have any cinnamon?",
+    "translation": "Здравствуйте. У вас есть корица?",
+    "part": "noun",
+    "topic": "приправы",
+    "other": [
+      {
+        "id": "pepper",
+        "en": "pepper",
+        "ru": "перец"
+      },
+      {
+        "id": "sugar",
+        "en": "sugar",
+        "ru": "сахар"
+      },
+      {
+        "id": "salt",
+        "en": "salt",
+        "ru": "соль"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "green-apples",
+    "en": "green apples",
+    "ru": "зелёные яблоки",
+    "ipa": "/ɡriːn ˈæpəlz/",
+    "quest": 42,
+    "node": 138,
+    "answer": 60,
+    "example": "Are those green apples sweet?",
+    "translation": "Те зелёные яблоки сладкие?",
+    "part": "noun",
+    "topic": "фрукты",
+    "other": [
+      {
+        "id": "red-apples",
+        "en": "red apples",
+        "ru": "красные яблоки"
+      },
+      {
+        "id": "green-pears",
+        "en": "green pears",
+        "ru": "зелёные груши"
+      },
+      {
+        "id": "ripe-pears",
+        "en": "ripe pears",
+        "ru": "спелые груши"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "id": "light-reading",
+    "en": "light",
+    "ru": "свет",
+    "ipa": "/laɪt/",
+    "quest": 12,
+    "node": 52,
+    "answer": null,
+    "example": "In this room, yes. That’s why I like this table. It has the best light for reading.",
+    "translation": "В этом зале да. Поэтому мне нравится этот стол. Здесь самый хороший свет для чтения.",
+    "context": "Здесь самый хороший свет для чтения.",
+    "part": "noun",
+    "topic": "освещение",
+    "other": [
+      {
+        "id": "shadow",
+        "en": "shadow",
+        "ru": "тень"
+      },
+      {
+        "id": "darkness",
+        "en": "darkness",
+        "ru": "темнота"
+      },
+      {
+        "id": "glare",
+        "en": "glare",
+        "ru": "слепящий блеск"
+      }
+    ],
+    "aliases": [
+      "lighting"
+    ]
+  },
+  {
+    "id": "ground-cinnamon",
+    "en": "ground cinnamon",
+    "ru": "молотая корица",
+    "ipa": "/ɡraʊnd ˈsɪnəmən/",
+    "quest": 42,
+    "node": 137,
+    "answer": null,
+    "example": "Yes. Ground cinnamon or cinnamon sticks?",
+    "translation": "Да. Молотая или в палочках?",
+    "part": "noun",
+    "topic": "приправы",
+    "other": [
+      {
+        "id": "ground-pepper",
+        "en": "ground pepper",
+        "ru": "молотый перец"
+      },
+      {
+        "id": "fresh-ginger",
+        "en": "fresh ginger",
+        "ru": "свежий имбирь"
+      },
+      {
+        "id": "dried-mint",
+        "en": "dried mint",
+        "ru": "сушёная мята"
+      }
+    ],
+    "aliases": [
+      "powdered cinnamon"
+    ]
+  },
+  {
+    "id": "grocery-store",
+    "en": "grocery store",
+    "ru": "продуктовый магазин",
+    "ipa": "/ˈɡroʊsəri stɔːr/",
+    "quest": 13,
+    "node": 76,
+    "answer": null,
+    "example": "Oh, cinnamon. I don’t have any at home. Could you get some from the grocery store and bring it back here?",
+    "translation": "Ой, корица. У меня дома её нет. Можешь взять немного в продуктовом и принести сюда?",
+    "part": "noun",
+    "topic": "магазины",
+    "other": [
+      {
+        "id": "sporting-goods-store",
+        "en": "sporting goods store",
+        "ru": "магазин спортивных товаров"
+      },
+      {
+        "id": "flower-shop",
+        "en": "flower shop",
+        "ru": "цветочный магазин"
+      },
+      {
+        "id": "home-appliance-store",
+        "en": "home appliance store",
+        "ru": "магазин бытовой техники"
+      }
+    ],
+    "aliases": [
+      "grocery shop",
+      "food store",
+      "supermarket"
+    ]
+  }
+]
+</script>
+<script>
+"use strict";
+(()=>{
+const q=selector=>document.querySelector(selector);
+const root=q("#cards"),screen=q(".tc-screen"),area=q(".reading"),paper=q(".paper"),foot=q(".foot"),page=q(".page"),task=q(".task");
+const items=JSON.parse(q("#items").textContent);
+const pairs=q(".pairs"),announcement=q(".sr");
+const choices=q(".choices"),feedback=q(".feedback"),report=q(".report"),synth=window.speechSynthesis;
+const storeKey="live-in-town.demo.translation-en.v1";
+const groups=["Верно сразу","После исправления","С подсказкой","Не знаю"];
+const titles=["Верно","Верно после исправления","Верно с подсказкой","Правильный ответ"];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+let voice=null,run=null,drag=null,screenName="",previous="";
+q("#motion").checked=!reduced.matches;
+const motion=()=>q("#motion").checked&&!reduced.matches;
+function settings(){root.classList.toggle("no-motion",!motion());}
+q("#motion").onchange=settings;
+reduced.addEventListener("change",settings);
+settings();
+function voices(){
+ const list=synth?synth.getVoices().filter(v=>v.localService&&/^en[-_]/i.test(v.lang)):[];
+ voice=list.find(v=>v.lang==="en-US")||list[0]||null;
+ q("#voiceInfo").textContent=voice?"В демонстрации текст читает локальный голос "+voice.name+".":"Локальный английский голос пока недоступен. Выбор перевода доступен без озвучки.";
+}
+voices();
+
+function element(tag,cls,text){
+ const e=document.createElement(tag);e.className=cls;
+ if(text!==undefined)e.textContent=text;
+ return e;
+}
+function button(label,fn,cls="action"){
+ const b=element("button",cls,label);b.type="button";b.onclick=fn;return b;
+}
+function stopVoice(){
+ if(!run)return;
+ const old=run;run=null;
+ clearTimeout(old.limit);
+ old.button.classList.remove("playing");
+ synth?.cancel();
+}
+function resetDrag(){
+ drag=null;paper.style.transform="";paper.getAnimations().forEach(a=>a.cancel());
+}
+
+// Правила подбора и оценки не зависят от разметки.
+const dictionary=new Map(items.map(x=>[x.id,x]));
+const norm=x=>x.toLowerCase().replaceAll("ё","е").trim().replace(/\s+/g," ");
+function build(){
+ const deck=[];
+ for(const x of items){
+  const valid=new Set([x.en,...x.aliases].map(norm));
+  const other=[...new Map(x.other.filter(v=>v.en.trim()&&v.ru.trim()&&!valid.has(norm(v.en))).map(v=>[norm(v.en),v])).values()];
+  if(other.length<3||!x.example||!x.translation||!x.example.toLowerCase().includes(x.en.toLowerCase()))continue;
+  const order=[x.id,...other.slice(0,3).map(v=>v.id)];
+  if(new Set(order).size!==4)continue;
+  for(let i=3;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [order[i],order[j]]=[order[j],order[i]];
+  }
+  deck.push({id:x.id,order,wrong:[],removed:[],helpAt:null,result:null});
+ }
+ return {deck,index:0,finished:false,early:false,scroll:0};
+}
+function option(card,id){
+ const x=dictionary.get(card.id);
+ return id===x.id?x:x.other.find(v=>v.id===id);
+}
+function available(card){
+ return card.order.filter(id=>!card.wrong.includes(id)&&!card.removed.includes(id));
+}
+function canHelp(card){return !card.result&&card.helpAt===null&&card.wrong.length<2&&available(card).length>2}
+function half(card){
+ if(!canHelp(card))return false;
+ const distractors=available(card).filter(id=>id!==card.id);
+ const keep=distractors[Math.floor(Math.random()*distractors.length)];
+ card.removed=distractors.filter(id=>id!==keep);
+ card.helpAt=card.wrong.length;
+ return true;
+}
+function submit(card,answer){
+ if(card.result||answer!==null&&!available(card).includes(answer))return "ignored";
+ if(answer!==null&&answer!==card.id){
+  card.wrong.push(answer);
+  return "retry";
+ }
+ const n=card.wrong.length,used=card.helpAt!==null,unknown=answer===null;
+ const group=unknown?3:used?2:n?1:0;
+ const outcome=unknown||(!used&&n>=2)?"failure":used||n?"neutral":"success";
+ card.result={answer,group,outcome,firstCorrect:n?false:(unknown?null:true),corrected:!unknown&&n>0};
+ return "done";
+}
+function load(){
+ try{
+  const x=JSON.parse(localStorage.getItem(storeKey));
+  if(x&&Array.isArray(x.deck)&&x.deck.length&&x.deck[x.index]&&x.deck.every(c=>dictionary.has(c.id)&&c.order.length===4&&c.order.includes(c.id)&&c.order.every(id=>option(c,id))&&Array.isArray(c.wrong)&&Array.isArray(c.removed)&&!c.removed.includes(c.id)))return x;
+ }catch{}
+ return null;
+}
+let s=load();
+const current=()=>s.deck[s.index],entry=()=>dictionary.get(current().id);
+function save(){
+ try{if(s)localStorage.setItem(storeKey,JSON.stringify(s));else localStorage.removeItem(storeKey)}
+ catch{q("#storageInfo").textContent="Браузер ограничил сохранение. Демонстрация работает до закрытия страницы."}
+}
+function start(){s=build();save();if(!s.deck.length){panel("empty");return}show()}
+function icon(type){
+ const symbols={
+  hint:'<path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/>',
+  check:'<path d="m4 12 5 5 11-11"/>',
+  retry:'<path d="m5 5 14 14M19 5 5 19"/>',
+  book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>'
+ };
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ for(const [k,v] of Object.entries({width:type==="hint"?18:20,height:type==="hint"?18:20,viewBox:"0 0 24 24",stroke:"currentColor",fill:"none","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":true}))svg.setAttribute(k,v);
+ svg.innerHTML=symbols[type];return svg;
+}
+
+function play(kind,b,text){
+ stopVoice();paper.querySelector(".notice")?.remove();
+ const fail=()=>{
+  stopVoice();
+  const note=element("div","notice","Не удалось воспроизвести запись. Нажми на динамик ещё раз.");
+  note.setAttribute("role","status");paper.append(note);area.scrollTop=0;
+ };
+ if(!voice||q("#fault").checked||!window.SpeechSynthesisUtterance){fail();return}
+ const utter=new SpeechSynthesisUtterance(text||(kind==="line"?entry().example:entry().en));
+ utter.voice=voice;utter.lang=voice.lang;utter.rate=.9;
+ const active=run={button:b,utter};
+ active.limit=setTimeout(()=>{if(run===active)fail()},30000);
+ utter.onstart=()=>{if(run===active)b.classList.add("playing")};
+ utter.onend=()=>{if(run===active)stopVoice()};
+ utter.onerror=()=>{if(run===active)fail()};
+ try{synth.speak(utter)}catch{fail()}
+}
+function speaker(kind,text){
+ const b=button("",()=>play(kind,b,text),text?"listen":"voice");
+ b.setAttribute("aria-label",text?"Прослушать "+text:kind==="line"?"Прослушать реплику":"Прослушать слово или выражение");
+ b.disabled=!voice;
+ b.append(q("#speaker").content.cloneNode(true));
+ return b;
+}
+
+function fit(){
+ if(screenName!=="card")return;
+ const target=paper.querySelector(".primary");
+ if(target){
+  const phrase=target.textContent.trim().includes(" ");
+  let best=Infinity,chosen;
+  const sizes=phrase?[32,30,28]:[40,38,36,34,32,30,28,26,24];
+  const apply=n=>{target.style.fontSize=n+"px";target.style.lineHeight=(n+6)+"px"};
+  for(const size of sizes){
+   apply(size);
+   const lines=Math.round(target.offsetHeight/(size+6));
+   if(lines<best){chosen=size;best=lines}
+   if(lines===1)break;
+  }
+  apply(chosen||sizes[0]);
+ }
+}
+function example(entry){
+ const block=element("div","context"+(voice?"":" single")),sentence=element("div","sample");
+ sentence.lang="en";
+ const pos=entry.example.toLowerCase().indexOf(entry.en.toLowerCase());
+ if(pos<0)sentence.textContent=entry.example;
+ else{
+  const end=pos+entry.en.length;
+  sentence.append(entry.example.slice(0,pos),element("mark","",entry.example.slice(pos,end)),entry.example.slice(end));
+ }
+ block.append(sentence);
+ if(voice)block.append(speaker("line"));
+ block.append(element("div","translation",entry.translation));
+ return block;
+}
+
+
+function renderPaper(){
+ const x=entry(),done=!!current().result;
+ const word=element("div","primary",done?x.en:x.ru);
+ word.lang=done?"en":"ru";paper.replaceChildren(word);
+ if(!done){
+  if(x.context){
+   const line=element("div","required"),pos=x.context.toLowerCase().indexOf(x.ru.toLowerCase());
+   if(pos<0)line.textContent=x.context;
+   else line.append(x.context.slice(0,pos),element("mark","",x.context.slice(pos,pos+x.ru.length)),x.context.slice(pos+x.ru.length));
+   paper.append(line);
+  }
+  return;
+ }
+ if(x.ipa){const ipa=element("div","ipa",x.ipa);ipa.lang="en";paper.append(ipa)}
+ paper.append(element("div","meaning",x.ru));
+ if(voice)paper.append(speaker("term"));
+ paper.append(example(x));
+}
+function helpState(){
+ const card=current(),used=card.helpAt!==null,b=q(".help");
+ b.disabled=!canHelp(card);
+ b.replaceChildren(icon(used?"check":"hint"),"Подсказка");
+ b.setAttribute("aria-label",used?"Подсказка 50/50 использована":b.disabled?"Подсказка недоступна после двух ошибок":"Подсказка 50/50. Оставить два варианта");
+}
+function historyRows(){
+ const card=current();pairs.replaceChildren();
+ if(!card.wrong.length)return;
+ pairs.append(element("h3","","Выбранные ранее варианты"));
+ for(const id of card.wrong){
+  const opt=option(card,id),p=element("p",""),en=element("b","",opt.en);
+  en.lang="en";p.append(en,element("span","meaning-ru"," — "+opt.ru));pairs.append(p);
+ }
+}
+function refreshRows(){
+ const card=current();
+ for(const row of choices.children){
+  const id=row.dataset.id,wrong=card.wrong.includes(id),cut=card.removed.includes(id);
+  const b=row.querySelector(".choice"),listen=row.querySelector(".listen");
+  row.classList.toggle("wrong",wrong);row.classList.toggle("excluded",cut);
+  b.disabled=wrong||cut;
+  if(wrong||cut)b.setAttribute("aria-label",option(card,id).en+(wrong?". Неверный вариант":". Убрано подсказкой 50/50"));
+  if(cut){
+   if(run?.button===listen)stopVoice();
+   listen.hidden=true;listen.disabled=true;
+   row.querySelector(".cut").hidden=false;
+  }else listen.disabled=!voice;
+ }
+ helpState();
+}
+function hint(){
+ const card=current();
+ if(screenName!=="card"||!half(card))return;
+ save();refreshRows();
+ announcement.textContent="Подсказка 50/50 использована. Осталось два варианта.";
+ choices.querySelector(".choice:enabled")?.focus({preventScroll:true});
+}
+function retry(){
+ feedback.replaceChildren(icon("retry"),"Попробуй ещё раз");
+ refreshRows();historyRows();
+}
+function choose(card,answer,b){
+ if(screenName!=="card"||card!==current())return;
+ const event=submit(card,answer);
+ if(event==="ignored")return;
+ if(event==="retry"){
+  save();
+  const keyboard=b.matches(":focus-visible");
+  retry();
+  if(keyboard)choices.querySelector(".choice:enabled")?.focus({preventScroll:true});
+  return;
+ }
+ s.scroll=0;save();
+ const rect=b?.getBoundingClientRect();
+ const stamp=b&&motion()?b.cloneNode(true):null;
+ show();
+ if(motion())report.animate([{backgroundColor:"#fffaf2"},{backgroundColor:getComputedStyle(report).backgroundColor}],{duration:120});
+ if(stamp){
+  const bounds=area.getBoundingClientRect();
+  stamp.classList.add("right");stamp.disabled=true;stamp.inert=true;
+  stamp.setAttribute("aria-hidden","true");
+  stamp.style.cssText="position:absolute;pointer-events:none;top:"+(rect.top-bounds.top)+"px;left:"+(rect.left-bounds.left)+"px;width:"+rect.width+"px;height:"+rect.height+"px";
+  area.append(stamp);
+  const flash=stamp.animate([{opacity:1},{opacity:0}],{duration:120,easing:"ease-in",fill:"forwards"});
+  flash.onfinish=flash.oncancel=()=>stamp.remove();
+ }
+}
+function showResult(){
+ const card=current(),n=card.wrong.length,group=card.result.group;
+ const title=element("h2","",titles[group]);title.tabIndex=-1;
+ title.prepend(icon(group===3?"book":"check"));
+ report.className=group===3?"report book":"report";report.replaceChildren(title);
+ if(n)report.append(element("p","",(group===3?"Ошибок до раскрытия — ":"Ошибок до верного ответа — ")+n));
+ if(group===3&&card.helpAt!==null)report.append(element("p","","Использована подсказка 50/50"));
+ historyRows();
+ foot.append(button("Далее",advance));
+ title.focus({preventScroll:true});
+}
+
+function showQuestion(){
+ const card=current();
+ for(const id of card.order){
+  const opt=option(card,id),row=element("div","option");
+  row.dataset.id=id;
+  const b=button("",()=>choose(card,id,b),"choice");
+  const label=element("span","",opt.en);label.lang="en";b.append(label);
+  const cut=element("span","cut","50/50");cut.hidden=true;cut.setAttribute("aria-hidden","true");
+  row.append(b,speaker("option",opt.en),cut);
+  choices.append(row);
+ }
+ foot.classList.add("pair");
+ foot.append(button("Не знаю",()=>choose(card,null),"action secondary"),button("Подсказка",hint,"action secondary help"));
+ if(card.wrong.length)retry();else refreshRows();
+ task.textContent="Выбери перевод на английский";task.focus({preventScroll:true});
+}
+function clearView(name){
+ stopVoice();resetDrag();screenName=name;
+ area.querySelectorAll(".right[inert]").forEach(n=>n.remove());
+ for(const el of [area,report])el.getAnimations().forEach(a=>a.cancel());
+ const active=name==="card";
+ for(const e of [area,task,q(".tc-header"),q(".tc-track")])e.hidden=!active;
+ page.hidden=active;
+ for(const el of [page,report,feedback,paper,foot,choices,pairs,announcement])el.replaceChildren();
+ foot.className="foot";page.scrollTop=area.scrollTop=0;
+}
+function show(move=false){
+ clearView("card");
+ const done=!!current().result;
+ choices.hidden=task.hidden=done;report.hidden=!done;
+ const n=s.deck.filter(c=>c.result).length;
+ q(".tc-header span").textContent=n+"/"+s.deck.length;
+ q(".tc-track i").style.width=(n*100/s.deck.length)+"%";
+ renderPaper();
+ if(done)showResult();else showQuestion();
+ resize();area.scrollTop=s.scroll||0;
+ if(move&&motion())area.animate([{transform:"translateX(32px)",opacity:.4},{transform:"translateX(0)",opacity:1}],{duration:200,easing:"ease-out"});
+}
+function advance(){
+ if(screenName!=="card"||!current().result)return;
+ if(s.index+1<s.deck.length){s.index++;s.scroll=0;save();show(true)}
+ else finish(false);
+}
+function summary(){
+ const results=s.deck.filter(c=>c.result);
+ if(s.early)page.append(element("p","subtle","Тренировка завершена досрочно."));
+ if(!results.length){page.append(element("p","subtle","Нет выполненных заданий"));return}
+ page.append(element("p","subtle","Выполнено заданий — "+results.length+". Разных слов и выражений — "+new Set(results.map(c=>c.id)).size+"."));
+ const box=element("section","surface");
+ box.append(element("h3","","Ответы с проверкой — "+results.length));
+ groups.forEach((g,i)=>{
+  const n=results.filter(c=>c.result.group===i).length;
+  if(n){const row=element("div","stat",g);row.append(element("strong","",n));box.append(row)}
+ });
+ page.append(box);
+ const rank=c=>c.result.group===3?0:c.wrong.length?1:2;
+ const more=results.filter(c=>c.result.group!==0).sort((a,b)=>rank(a)-rank(b));
+ if(!more.length)return;
+ const list=element("section","surface");list.append(element("h3","","Что повторить"));
+ for(const c of more){
+  const x=dictionary.get(c.id),detail=element("details","detail");
+  const head=element("summary","",x.en+" — "+x.ru);
+  head.append(element("small","",groups[c.result.group===3?3:c.wrong.length?1:2]));
+  detail.append(head,element("p","info","Русский → английский. "+titles[c.result.group]+". Ошибок — "+c.wrong.length+". "+(c.helpAt===null?"Без подсказки.":"Использована подсказка 50/50.")));
+  list.append(detail);
+ }
+ page.append(list);
+}
+function panel(name){
+ if(screenName==="card"&&s){s.scroll=area.scrollTop;save()}
+ clearView(name);
+ const title=element("h2","page-title",{
+  pause:"Пауза",confirm:"Завершить тренировку?",home:"Русский → английский",
+  empty:"Нет подходящих заданий",summary:"Итоги тренировки",replace:"Начать новый раунд?"
+ }[name]);
+ title.tabIndex=-1;page.append(title);
+ const note=text=>page.append(element("p","subtle",text));
+ const resume=()=>show();
+ if(name==="pause"){
+  page.append(button("Продолжить тренировку",resume),
+   button("Сохранить и выйти",()=>{save();panel("home")},"action secondary"),
+   button("Завершить тренировку",()=>panel("confirm"),"action secondary"));
+ }else if(name==="confirm"){
+  note("В итогах останутся только завершённые задания.");
+  foot.append(button("Продолжить тренировку",resume),button("Завершить тренировку",()=>finish(true),"action secondary"));
+ }else if(name==="home"){
+  if(s&&!s.finished){
+   note("Сохранено задание "+(s.index+1)+" из "+s.deck.length+".");
+   page.append(button("Продолжить тренировку",resume));
+  }else page.append(button("Начать тренировку",start));
+ }else if(name==="replace"){
+  note("Текущий раунд и его результаты в демонстрации будут заменены.");
+  foot.append(button("Вернуться",()=>previous==="card"?resume():panel(previous)),button("Начать новый раунд",start,"action secondary"));
+ }else if(name==="empty"){
+  note("Для задания нужны четыре разных варианта и знакомая реплика.");
+ }else if(name==="summary"){
+  summary();
+  foot.append(button("Готово",()=>{s=null;save();panel("home")}));
+ }
+ title.focus({preventScroll:true});
+}
+function finish(early){s.early=early&&s.deck.some(c=>!c.result);s.finished=true;save();panel("summary")}
+q(".pause").onclick=()=>panel("pause");
+q("#start").onclick=()=>{
+ if(screenName==="replace")return;
+ if(s&&!s.finished){previous=screenName;panel("replace")}else start();
+};
+q("#fault").onchange=()=>{
+ if(!q("#fault").checked)paper.querySelector(".notice")?.remove();
+};
+if(synth)synth.addEventListener("voiceschanged",()=>{
+ const old=!!voice;voices();
+ if(old!==!!voice&&screenName==="card"&&!run){if(!current().result)refreshRows();else renderPaper();fit()}
+});
+area.addEventListener("scroll",()=>{
+ if(screenName==="card"&&s&&area.scrollTop!==s.scroll){s.scroll=area.scrollTop;save()}
+});
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden&&screenName==="card")panel("pause");
+});
+document.addEventListener("keydown",e=>{
+ if(e.repeat&&(e.key==="Enter"||e.key===" ")){e.preventDefault();return}
+ if(e.key==="Escape"&&!e.repeat){
+  if(screenName==="card")panel("pause");
+  else if(screenName==="pause")show();
+ }
+});
+root.addEventListener("click",e=>{
+ if(e.detail>1&&!e.target.closest(".listen,.voice")){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+function cancel(){
+ const old=paper.style.transform;
+ resetDrag();
+ if(old&&motion())paper.animate([{transform:old},{transform:"none"}],{duration:120});
+}
+document.addEventListener("pointerdown",e=>{if(drag&&e.pointerId!==drag.id)cancel()},true);
+paper.onpointerdown=e=>{
+ if(!current().result||!e.isPrimary||e.button!==0||!q("#swipes").checked||e.target.closest("button")||!getSelection().isCollapsed)return;
+ const box=screen.getBoundingClientRect();
+ if(Math.min(e.clientX-box.left,box.right-e.clientX)<24)return;
+ resetDrag();drag={x:e.clientX,y:e.clientY,id:e.pointerId,sign:-1};
+ paper.setPointerCapture(e.pointerId);
+};
+function dragDistance(e){
+ if(!drag||e.pointerId!==drag.id)return 0;
+ const x=(e.clientX-drag.x)*drag.sign,y=Math.abs(e.clientY-drag.y);
+ if(!drag.started&&Math.max(Math.abs(x),y)<10)return 0;
+ if(x<=0||x<y*1.6||!getSelection().isCollapsed){cancel();return 0}
+ drag.started=true;
+ return x;
+}
+paper.onpointermove=e=>{
+ const x=dragDistance(e);
+ if(x&&motion())paper.style.transform="translateX("+(-x)+"px)";
+};
+paper.onpointerup=e=>{
+ const x=dragDistance(e);
+ if(x>=Math.max(56,Math.min(88,paper.clientWidth*.22)))advance();else cancel();
+};
+paper.onlostpointercapture=paper.onpointercancel=()=>{if(drag)cancel()};
+paper.addEventListener("selectstart",()=>{if(drag)cancel()});
+
+function resize(){
+ root.classList.toggle("small",screen.clientHeight<640||screen.clientWidth<350);
+ fit();
+}
+new ResizeObserver(resize).observe(screen);
+resize();
+if(s)panel(s.finished?"summary":"home");else start();
+})();
+</script>
+</body>
+</html>
