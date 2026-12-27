@@ -1,0 +1,67 @@
+{
+  "description": "Учебные примеры D288–D290 для проверки правил. Контексты независимы от сюжетов игры. В каждой проверке используется исходное состояние. Список directions содержит явные разрешения. Отсутствие направления не разрешает ответ. В справочнике значение перевода задаётся парой meaningId и translationId.",
+  "meanings": {
+    "book.reserve": {"en":"book","translations":{"booking":"забронировать"}},
+    "book.volume": {"en":"book","translations":{"volume":"книга"}},
+    "reserve.hold": {"en":"reserve","translations":{"reservation":"зарезервировать"}},
+    "start.action": {"en":"start","translations":{"beginning":"начать","engine":"запустить"}},
+    "begin.action": {"en":"begin","translations":{"beginning":"начать"}},
+    "book.table": {"en":"book a table","translations":{"dining":"забронировать столик"}},
+    "reserve.table": {"en":"reserve a table","translations":{"dining":"зарезервировать столик"}},
+    "color.hue": {"en":"color","translations":{"hue":"цвет"},"spellings":["colour"]},
+    "buy.acquire": {"en":"buy","translations":{"acquire":"купить"},"past":"bought"},
+    "purchase.acquire": {"en":"purchase","translations":{"acquire":"приобрести"},"past":"purchased"}
+  },
+  "contexts": {
+    "table":{"en":"I'd like to book a table for two.","ru":"Я хочу забронировать столик на двоих."},
+    "lesson":{"en":"Let's start the lesson.","ru":"Давайте начнём урок."},
+    "engine":{"en":"Start the engine.","ru":"Запустите двигатель."}
+  },
+  "links": [
+    {"id":"booking","ends":["book.reserve","reserve.hold"],"confirmed":true,"directions":[
+      {"from":"book.reserve","show":true,"accept8":true,"translationIds":["booking"]},
+      {"from":"reserve.hold","show":true,"accept8":true,"translationIds":["reservation"]}
+    ]},
+    {"id":"beginLesson","ends":["start.action","begin.action"],"confirmed":true,"directions":[
+      {"from":"start.action","show":true,"accept8":true,"translationIds":["beginning"],"contextIds":["lesson"]},
+      {"from":"begin.action","show":true,"accept8":false}
+    ]},
+    {"id":"tableBooking","ends":["book.table","reserve.table"],"confirmed":true,"directions":[
+      {"from":"book.table","show":true,"accept8":true,"translationIds":["dining"],"contextIds":["table"]}
+    ]},
+    {"id":"purchase","ends":["buy.acquire","purchase.acquire"],"confirmed":false,"directions":[
+      {"from":"buy.acquire","show":true,"accept8":true}
+    ]}
+  ],
+  "answers": [
+    {"exercise":"8","target":"book.reserve","translationId":"booking","input":"book","expect":"primary"},
+    {"exercise":"8","target":"book.reserve","translationId":"booking","input":" RESERVE ","expect":"synonym","link":"booking","progress":"neutral"},
+    {"exercise":"8","target":"reserve.hold","translationId":"reservation","input":"book","expect":"synonym","link":"booking","progress":"neutral"},
+    {"exercise":"8","target":"book.volume","translationId":"volume","input":"reserve","expect":"wrong"},
+    {"exercise":"8","target":"book.reserve","translationId":"booking","input":"buy","expect":"wrong"},
+    {"exercise":"8","target":"book.reserve","translationId":"booking","input":"resreve","expect":"wrong"},
+    {"exercise":"8","target":"start.action","translationId":"beginning","context":"lesson","input":"begin","expect":"synonym","link":"beginLesson","progress":"neutral"},
+    {"exercise":"8","target":"start.action","translationId":"engine","context":"engine","input":"begin","expect":"wrong"},
+    {"exercise":"8","target":"book.table","translationId":"dining","context":"table","input":"reserve a table","expect":"synonym","link":"tableBooking","progress":"neutral"},
+    {"exercise":"8","target":"book.table","translationId":"dining","context":"table","input":"reserve","expect":"wrong"},
+    {"exercise":"8","target":"color.hue","translationId":"hue","input":"colour","expect":"spelling","progress":"neutral"},
+    {"exercise":"10","target":"book.reserve","heard":"book","input":"reserve","expect":"wrong"},
+    {"exercise":"15","target":"buy.acquire","form":"past","input":"purchased","expect":"wrong"}
+  ],
+  "visibility": [
+    {"target":"book.reserve","seen":["book.reserve"],"expect":[]},
+    {"target":"book.reserve","seen":["book.reserve","reserve.hold"],"expect":["reserve.hold"]},
+    {"target":"book.volume","seen":["book.volume","reserve.hold"],"expect":[]},
+    {"target":"reserve.table","seen":["reserve.table","book.table"],"expect":[]},
+    {"target":"buy.acquire","seen":["buy.acquire","purchase.acquire"],"expect":[]}
+  ],
+  "checks": [
+    {"scenario":"№ 3. Для бронирования столика предложены book и reserve.","expect":"Убрать reserve из неверных вариантов при цели book."},
+    {"scenario":"№ 4а и 4б. На поле book и reserve можно сопоставить с любым из двух переводов.","expect":"Заменить неоднозначный материал до запуска обоих полей."},
+    {"scenario":"№ 8. Для слова «начать» без контекста возможны start и begin, но замена разрешена только в контексте урока.","expect":"Дать подходящее уточнение или исключить задание до показа."},
+    {"scenario":"№ 8. Целевое выражение book a table. Убрать связь tableBooking, оставить booking.","expect":"Замена выражения автоматически не разрешается. При неоднозначности отправить задание на проверку."},
+    {"scenario":"№ 8. Правильно ввести reserve до его появления в сюжете, сохранить и открыть разбор повторно.","expect":"Один нейтральный результат для book.reserve. Карточка reserve.hold не открывается. Статистика обоих значений не получает самостоятельного успеха."},
+    {"scenario":"№ 13. Для book a table предложена дополнительная кнопка reserve.","expect":"Исключить кнопку, которая позволяет собрать другой верный перевод."},
+    {"scenario":"Повторно импортировать booking с обратным порядком концов и прежними направлениями.","expect":"Одна связь. При изменении ручного разрешения возникает конфликт для разбора автором."}
+  ]
+}

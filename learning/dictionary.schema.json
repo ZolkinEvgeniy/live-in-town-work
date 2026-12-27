@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Live in Town — словарные данные проекта, версия 1",
+  "type": "object",
+  "properties": {
+    "version": {"const":1},
+    "locale": {"const":"en-US"},
+    "topics": {"type":"array","items":{"$ref":"#/$defs/topic"},"minItems":0,"uniqueItems":true},
+    "entries": {"type":"array","items":{"$ref":"#/$defs/entry"},"minItems":0,"uniqueItems":true},
+    "meanings": {"type":"array","items":{"$ref":"#/$defs/meaning"},"minItems":0,"uniqueItems":true},
+    "examples": {"type":"array","items":{"$ref":"#/$defs/example"},"minItems":0,"uniqueItems":true},
+    "synonyms": {"type":"array","items":{"$ref":"#/$defs/synonym"},"minItems":0,"uniqueItems":true},
+    "homophones": {"type":"array","items":{"$ref":"#/$defs/homophone"},"minItems":0,"uniqueItems":true}
+  },
+  "required": ["version","locale","topics","entries","meanings","examples","synonyms","homophones"],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {"type":"string","pattern":"^[a-z][a-zA-Z0-9._-]*$"},
+    "text": {"type":"string","pattern":"\\S"},
+    "topic": {
+      "type": "object",
+      "properties": {"id":{"$ref":"#/$defs/id"},"name":{"$ref":"#/$defs/text"},"parentId":{"$ref":"#/$defs/id"}},
+      "required": ["id","name"],
+      "additionalProperties": false
+    },
+    "voice": {
+      "type": "object",
+      "properties": {"id":{"$ref":"#/$defs/id"},"ipa":{"$ref":"#/$defs/text"},"say":{"$ref":"#/$defs/text"}},
+      "required": ["id"],
+      "additionalProperties": false
+    },
+    "form": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "en": {"$ref":"#/$defs/text"},
+        "features": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true},
+        "voiceId": {"$ref":"#/$defs/id"},
+        "alternatives": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":0,"uniqueItems":true}
+      },
+      "required": ["id","en","features"],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "role": {
+          "enum": [
+            "noun",
+            "verb",
+            "adjective",
+            "adverb",
+            "pronoun",
+            "determiner",
+            "numeral",
+            "preposition",
+            "conjunction",
+            "particle",
+            "interjection",
+            "phrase",
+            "clause"
+          ]
+        },
+        "forms": {"type":"array","items":{"$ref":"#/$defs/form"},"minItems":0,"uniqueItems":true}
+      },
+      "required": ["id","role","forms"],
+      "additionalProperties": false
+    },
+    "slot": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "label": {"$ref":"#/$defs/text"},
+        "meaningIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"uniqueItems":true},
+        "topicIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"uniqueItems":true},
+        "allowedFeatures": {
+          "type": "array",
+          "items": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true},
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": ["id","label"],
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "kind": {"enum":["word","phrase","pattern"]},
+        "en": {"$ref":"#/$defs/text"},
+        "groups": {"type":"array","items":{"$ref":"#/$defs/group"},"minItems":1,"uniqueItems":true},
+        "voices": {"type":"array","items":{"$ref":"#/$defs/voice"},"minItems":0,"uniqueItems":true},
+        "slots": {"type":"array","items":{"$ref":"#/$defs/slot"},"minItems":1,"uniqueItems":true}
+      },
+      "required": ["id","kind","en","groups","voices"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"kind":{"const":"pattern"}}},
+          "then": {"required":["slots"]},
+          "else": {"not":{"required":["slots"]}}
+        }
+      ]
+    },
+    "translation": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "ru": {"$ref":"#/$defs/text"},
+        "primary": {"type":"boolean"},
+        "display": {"type":"boolean"},
+        "practice": {"type":"boolean"},
+        "note": {"$ref":"#/$defs/text"}
+      },
+      "required": ["id","ru","primary","display","practice"],
+      "additionalProperties": false
+    },
+    "part": {
+      "type": "object",
+      "properties": {
+        "meaningId": {"$ref":"#/$defs/id"},
+        "formId": {"$ref":"#/$defs/id"},
+        "en": {"$ref":"#/$defs/text"},
+        "occurrence": {"type":"integer","minimum":1},
+        "suggest": {"type":"boolean"}
+      },
+      "required": ["meaningId","en","suggest"],
+      "additionalProperties": false
+    },
+    "meaning": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "entryId": {"$ref":"#/$defs/id"},
+        "groupId": {"$ref":"#/$defs/id"},
+        "voiceId": {"$ref":"#/$defs/id"},
+        "formIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"uniqueItems":true},
+        "topicIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"uniqueItems":true},
+        "translations": {
+          "type": "array",
+          "items": {"$ref":"#/$defs/translation"},
+          "minItems": 1,
+          "uniqueItems": true,
+          "contains": {"properties":{"primary":{"const":true}}},
+          "minContains": 1,
+          "maxContains": 1
+        },
+        "grammar": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":0,"uniqueItems":true},
+        "note": {"$ref":"#/$defs/text"},
+        "parts": {"type":"array","items":{"$ref":"#/$defs/part"},"minItems":0,"uniqueItems":true},
+        "spellings": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":0,"uniqueItems":true},
+        "disabled": {
+          "type": "array",
+          "items": {"enum":["1","2","3","4a","4b","6","7","8","9","10","11","13","15"]},
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "level": {"enum":["A1","A2","B1","B2","C1","C2"]}
+      },
+      "required": ["id","entryId","groupId","formIds","topicIds","translations"],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {"enum":["quest","sms","mail"]},
+        "id": {"type":"integer","minimum":1},
+        "node": {"type":"integer","minimum":1},
+        "answer": {"type":"integer","minimum":1}
+      },
+      "required": ["kind","id","node"],
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "meaningId": {"$ref":"#/$defs/id"},
+        "formId": {"$ref":"#/$defs/id"},
+        "en": {"$ref":"#/$defs/text"},
+        "ru": {"$ref":"#/$defs/text"},
+        "say": {"$ref":"#/$defs/text"},
+        "source": {"$ref":"#/$defs/source"},
+        "occurrence": {"type":"integer","minimum":1},
+        "ruOccurrence": {"type":"integer","minimum":1},
+        "bindings": {
+          "type": "object",
+          "propertyNames": {"$ref":"#/$defs/id"},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "meaningId": {"$ref":"#/$defs/id"},
+              "formId": {"$ref":"#/$defs/id"},
+              "en": {"$ref":"#/$defs/text"},
+              "ru": {"$ref":"#/$defs/text"}
+            },
+            "required": ["meaningId","en","ru"],
+            "additionalProperties": false
+          }
+        },
+        "practice": {"type":"boolean"}
+      },
+      "required": ["id","meaningId","en"],
+      "anyOf": [{"required":["source"]},{"required":["ru"]}],
+      "additionalProperties": false
+    },
+    "direction": {
+      "type": "object",
+      "properties": {
+        "from": {"$ref":"#/$defs/id"},
+        "show": {"type":"boolean"},
+        "accept8": {"type":"boolean"},
+        "translationIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"uniqueItems":true},
+        "contextIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"uniqueItems":true}
+      },
+      "required": ["from","show","accept8"],
+      "additionalProperties": false
+    },
+    "synonym": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "ends": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":2,"uniqueItems":true,"maxItems":2},
+        "confirmed": {"type":"boolean"},
+        "directions": {"type":"array","items":{"$ref":"#/$defs/direction"},"minItems":1,"uniqueItems":true,"maxItems":2}
+      },
+      "required": ["id","ends","confirmed","directions"],
+      "additionalProperties": false
+    },
+    "homophone": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "meaningId": {"$ref":"#/$defs/id"},
+        "formId": {"$ref":"#/$defs/id"},
+        "exampleId": {"$ref":"#/$defs/id"},
+        "answer": {"$ref":"#/$defs/text"},
+        "confirmed": {"type":"boolean"}
+      },
+      "required": ["id","meaningId","answer","confirmed"],
+      "additionalProperties": false
+    }
+  }
+}

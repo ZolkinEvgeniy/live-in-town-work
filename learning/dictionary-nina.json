@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "locale": "en-US",
+  "topics": [
+    {"id":"food","name":"Еда и напитки"},
+    {"id":"spices","name":"Специи","parentId":"food"},
+    {"id":"fruit","name":"Фрукты","parentId":"food"},
+    {"id":"cooking","name":"Приготовление еды","parentId":"food"},
+    {"id":"shopping","name":"Покупки"},
+    {"id":"groceries","name":"Продукты","parentId":"shopping"},
+    {"id":"packaging","name":"Упаковка","parentId":"shopping"},
+    {"id":"payment","name":"Оплата","parentId":"shopping"},
+    {"id":"talk","name":"Общение"},
+    {"id":"greetings","name":"Знакомство","parentId":"talk"},
+    {"id":"requests","name":"Просьбы","parentId":"talk"},
+    {"id":"questions","name":"Вопросы","parentId":"talk"},
+    {"id":"numbers","name":"Числа и время"},
+    {"id":"quantity","name":"Количество","parentId":"numbers"},
+    {"id":"dates","name":"Даты и время","parentId":"numbers"},
+    {"id":"home","name":"Дом и быт"},
+    {"id":"rooms","name":"Комнаты","parentId":"home"},
+    {"id":"chores","name":"Домашние дела","parentId":"home"},
+    {"id":"town","name":"Город и транспорт"},
+    {"id":"places","name":"Места","parentId":"town"},
+    {"id":"directions","name":"Маршруты","parentId":"town"},
+    {"id":"people","name":"Люди и отношения"},
+    {"id":"family","name":"Семья","parentId":"people"},
+    {"id":"friends","name":"Друзья","parentId":"people"},
+    {"id":"work","name":"Работа и учёба"},
+    {"id":"jobs","name":"Профессии","parentId":"work"},
+    {"id":"library","name":"Библиотека","parentId":"work"},
+    {"id":"leisure","name":"Досуг и культура"},
+    {"id":"photo","name":"Фотография","parentId":"leisure"},
+    {"id":"events","name":"События","parentId":"leisure"},
+    {"id":"nature","name":"Природа"},
+    {"id":"outdoors","name":"На улице","parentId":"nature"},
+    {"id":"weather","name":"Погода","parentId":"nature"},
+    {"id":"health","name":"Здоровье"},
+    {"id":"body","name":"Тело","parentId":"health"},
+    {"id":"wellbeing","name":"Самочувствие","parentId":"health"},
+    {"id":"properties","name":"Свойства и действия"},
+    {"id":"size","name":"Размер","parentId":"properties"},
+    {"id":"movement","name":"Движение","parentId":"properties"}
+  ],
+  "entries": [
+    {
+      "id": "ground",
+      "kind": "word",
+      "en": "ground",
+      "groups": [
+        {
+          "id": "ground.adjective",
+          "role": "adjective",
+          "forms": [{"id":"ground.base","en":"ground","features":["base"],"voiceId":"ground.us"}]
+        },
+        {
+          "id": "ground.noun",
+          "role": "noun",
+          "forms": [{"id":"ground.surface","en":"ground","features":["mass"],"voiceId":"ground.us"}]
+        }
+      ],
+      "voices": [{"id":"ground.us","ipa":"/ɡraʊnd/"}]
+    },
+    {
+      "id": "cinnamon",
+      "kind": "word",
+      "en": "cinnamon",
+      "groups": [
+        {
+          "id": "cinnamon.noun",
+          "role": "noun",
+          "forms": [{"id":"cinnamon.base","en":"cinnamon","features":["mass"],"voiceId":"cinnamon.us"}]
+        }
+      ],
+      "voices": [{"id":"cinnamon.us","ipa":"/ˈsɪnəmən/"}]
+    },
+    {
+      "id": "stick",
+      "kind": "word",
+      "en": "stick",
+      "groups": [
+        {
+          "id": "stick.noun",
+          "role": "noun",
+          "forms": [
+            {"id":"stick.base","en":"stick","features":["singular"],"voiceId":"stick.us"},
+            {"id":"stick.pl","en":"sticks","features":["plural"],"voiceId":"stick.us.pl"}
+          ]
+        }
+      ],
+      "voices": [{"id":"stick.us","ipa":"/stɪk/"},{"id":"stick.us.pl","ipa":"/stɪks/"}]
+    },
+    {
+      "id": "two",
+      "kind": "word",
+      "en": "two",
+      "groups": [
+        {
+          "id": "two.numeral",
+          "role": "numeral",
+          "forms": [{"id":"two.base","en":"two","features":["base"],"voiceId":"two.us"}]
+        }
+      ],
+      "voices": [{"id":"two.us","ipa":"/tuː/"}]
+    },
+    {
+      "id": "ground-cinnamon",
+      "kind": "phrase",
+      "en": "ground cinnamon",
+      "groups": [{"id":"ground-cinnamon.group","role":"noun","forms":[]}],
+      "voices": [{"id":"ground-cinnamon.us","ipa":"/ɡraʊnd ˈsɪnəmən/"}]
+    },
+    {
+      "id": "cinnamon-sticks",
+      "kind": "phrase",
+      "en": "cinnamon sticks",
+      "groups": [{"id":"cinnamon-sticks.group","role":"noun","forms":[]}],
+      "voices": [{"id":"cinnamon-sticks.us","ipa":"/ˈsɪnəmən stɪks/"}]
+    },
+    {
+      "id": "have-any",
+      "kind": "pattern",
+      "en": "Do you have any {product}?",
+      "groups": [{"id":"have-any.group","role":"clause","forms":[]}],
+      "voices": [],
+      "slots": [
+        {
+          "id": "product",
+          "label": "Продукт",
+          "meaningIds": ["cinnamon.sense","cinnamon-sticks.sense"],
+          "topicIds": ["groceries"],
+          "allowedFeatures": [["mass"],["plural"]]
+        }
+      ]
+    },
+    {
+      "id": "request-items",
+      "kind": "pattern",
+      "en": "Can I have {quantity} {product}, please?",
+      "groups": [{"id":"request-items.group","role":"clause","forms":[]}],
+      "voices": [],
+      "slots": [
+        {"id":"quantity","label":"Количество","meaningIds":["two.sense"],"allowedFeatures":[["cardinal"]]},
+        {"id":"product","label":"Продукт","meaningIds":["cinnamon-sticks.sense"],"allowedFeatures":[["plural"]]}
+      ]
+    }
+  ],
+  "meanings": [
+    {
+      "id": "ground.sense",
+      "entryId": "ground",
+      "groupId": "ground.adjective",
+      "voiceId": "ground.us",
+      "formIds": ["ground.base"],
+      "grammar": ["nonGradable"],
+      "translations": [{"id":"ground.ru","ru":"молотый","primary":true,"display":true,"practice":true}],
+      "topicIds": ["spices"]
+    },
+    {
+      "id": "ground.earth",
+      "entryId": "ground",
+      "groupId": "ground.noun",
+      "formIds": ["ground.surface"],
+      "voiceId": "ground.us",
+      "grammar": ["uncountable"],
+      "translations": [{"id":"ground.earth.ru","ru":"земля","primary":true,"display":true,"practice":true}],
+      "topicIds": ["outdoors"]
+    },
+    {
+      "id": "cinnamon.sense",
+      "entryId": "cinnamon",
+      "groupId": "cinnamon.noun",
+      "voiceId": "cinnamon.us",
+      "formIds": ["cinnamon.base"],
+      "grammar": ["uncountable"],
+      "translations": [{"id":"cinnamon.ru","ru":"корица","primary":true,"display":true,"practice":true}],
+      "topicIds": ["spices","groceries"]
+    },
+    {
+      "id": "stick.sense",
+      "entryId": "stick",
+      "groupId": "stick.noun",
+      "voiceId": "stick.us",
+      "formIds": ["stick.base","stick.pl"],
+      "grammar": ["countable"],
+      "translations": [{"id":"stick.ru","ru":"палочка","primary":true,"display":true,"practice":true}],
+      "topicIds": ["spices"]
+    },
+    {
+      "id": "two.sense",
+      "entryId": "two",
+      "groupId": "two.numeral",
+      "voiceId": "two.us",
+      "formIds": ["two.base"],
+      "grammar": ["cardinal"],
+      "translations": [{"id":"two.ru","ru":"два","primary":true,"display":true,"practice":true}],
+      "topicIds": ["quantity"]
+    },
+    {
+      "id": "ground-cinnamon.sense",
+      "entryId": "ground-cinnamon",
+      "groupId": "ground-cinnamon.group",
+      "voiceId": "ground-cinnamon.us",
+      "formIds": [],
+      "topicIds": ["spices","groceries"],
+      "translations": [
+        {"id":"ground-cinnamon.ru","ru":"молотая корица","primary":true,"display":true,"practice":true},
+        {"id":"ground-cinnamon.powder","ru":"корица в порошке","primary":false,"display":true,"practice":true}
+      ],
+      "parts": [
+        {"meaningId":"ground.sense","formId":"ground.base","en":"ground","suggest":true},
+        {"meaningId":"cinnamon.sense","formId":"cinnamon.base","en":"cinnamon","suggest":true}
+      ]
+    },
+    {
+      "id": "cinnamon-sticks.sense",
+      "entryId": "cinnamon-sticks",
+      "groupId": "cinnamon-sticks.group",
+      "voiceId": "cinnamon-sticks.us",
+      "formIds": [],
+      "topicIds": ["spices","groceries"],
+      "translations": [{"id":"cinnamon-sticks.ru","ru":"корица в палочках","primary":true,"display":true,"practice":true}],
+      "parts": [
+        {"meaningId":"cinnamon.sense","formId":"cinnamon.base","en":"cinnamon","suggest":true},
+        {"meaningId":"stick.sense","formId":"stick.pl","en":"sticks","suggest":true}
+      ],
+      "grammar": ["plural"]
+    },
+    {
+      "id": "have-any.sense",
+      "entryId": "have-any",
+      "groupId": "have-any.group",
+      "formIds": [],
+      "topicIds": ["questions","groceries"],
+      "translations": [{"id":"have-any.ru","ru":"У вас есть {product}?","primary":true,"display":true,"practice":true}]
+    },
+    {
+      "id": "request-items.sense",
+      "entryId": "request-items",
+      "groupId": "request-items.group",
+      "formIds": [],
+      "topicIds": ["requests","groceries"],
+      "translations": [
+        {
+          "id": "request-items.ru",
+          "ru": "Можно мне {quantity} {product}, пожалуйста?",
+          "primary": true,
+          "display": true,
+          "practice": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "nina.request",
+      "meaningId": "ground-cinnamon.sense",
+      "en": "Ground cinnamon",
+      "ru": "Молотая корица",
+      "source": {"kind":"quest","id":13,"node":132}
+    },
+    {
+      "id": "nina.ground",
+      "meaningId": "ground.sense",
+      "en": "Ground",
+      "ru": "Молотая",
+      "source": {"kind":"quest","id":13,"node":132},
+      "formId": "ground.base"
+    },
+    {
+      "id": "nina.cinnamon",
+      "meaningId": "cinnamon.sense",
+      "en": "cinnamon",
+      "ru": "корица",
+      "source": {"kind":"quest","id":13,"node":132},
+      "formId": "cinnamon.base"
+    },
+    {
+      "id": "alex.ask",
+      "meaningId": "have-any.sense",
+      "en": "Do you have any cinnamon?",
+      "ru": "У вас есть корица?",
+      "source": {"kind":"quest","id":42,"node":136,"answer":56},
+      "bindings": {"product":{"meaningId":"cinnamon.sense","formId":"cinnamon.base","en":"cinnamon","ru":"корица"}}
+    },
+    {
+      "id": "alex.cinnamon",
+      "meaningId": "cinnamon.sense",
+      "en": "cinnamon",
+      "ru": "корица",
+      "source": {"kind":"quest","id":42,"node":136,"answer":56},
+      "formId": "cinnamon.base"
+    },
+    {
+      "id": "lena.ground",
+      "meaningId": "ground-cinnamon.sense",
+      "en": "Ground cinnamon",
+      "ru": "Молотая",
+      "source": {"kind":"quest","id":42,"node":137}
+    },
+    {
+      "id": "lena.sticks",
+      "meaningId": "cinnamon-sticks.sense",
+      "en": "cinnamon sticks",
+      "ru": "в палочках",
+      "source": {"kind":"quest","id":42,"node":137}
+    },
+    {
+      "id": "lena.second",
+      "meaningId": "cinnamon.sense",
+      "en": "cinnamon",
+      "source": {"kind":"quest","id":42,"node":137},
+      "occurrence": 2,
+      "formId": "cinnamon.base"
+    },
+    {
+      "id": "lena.plural",
+      "meaningId": "stick.sense",
+      "en": "sticks",
+      "ru": "палочках",
+      "source": {"kind":"quest","id":42,"node":137},
+      "formId": "stick.pl"
+    },
+    {
+      "id": "alex.order",
+      "meaningId": "ground-cinnamon.sense",
+      "en": "Ground cinnamon",
+      "ru": "Молотую",
+      "source": {"kind":"quest","id":42,"node":137,"answer":57}
+    },
+    {
+      "id": "practice.stick",
+      "meaningId": "stick.sense",
+      "en": "I need a cinnamon stick.",
+      "ru": "Мне нужна палочка корицы.",
+      "formId": "stick.base"
+    },
+    {
+      "id": "practice.two",
+      "meaningId": "request-items.sense",
+      "en": "Can I have two cinnamon sticks, please?",
+      "ru": "Можно мне две палочки корицы, пожалуйста?",
+      "bindings": {
+        "quantity": {"meaningId":"two.sense","formId":"two.base","en":"two","ru":"две"},
+        "product": {"meaningId":"cinnamon-sticks.sense","en":"cinnamon sticks","ru":"палочки корицы"}
+      }
+    }
+  ],
+  "synonyms": [],
+  "homophones": []
+}
