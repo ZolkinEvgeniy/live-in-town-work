@@ -5,6 +5,6 @@
 [Согласованный план разработки и перехода на Android](research/android-game-and-editor.md) определяет, что сейчас проверяем в браузере, когда начинаем перенос на Kotlin и как будем запускать сцены из редактора.
 
 - `design/` — концепция, механики и сценарии.
-- `learning/` — [структура словаря](learning/dictionary-structure.md), упражнения и учебные цели.
+- `learning/` — [структура словаря](learning/dictionary-structure.md), [интерфейс редактора словаря](learning/dictionary-editor.md), упражнения и учебные цели.
 - `research/` — исследования и разборы игр.
 - `decisions/` — принятые решения и причины.
