@@ -173,6 +173,18 @@
       "required": ["kind","id","node"],
       "additionalProperties": false
     },
+    "exampleMark": {
+      "type": "object",
+      "properties": {
+        "en": {"$ref":"#/$defs/text"},
+        "occurrence": {"type":"integer","minimum":1},
+        "ru": {"$ref":"#/$defs/text"},
+        "ruOccurrence": {"type":"integer","minimum":1}
+      },
+      "required": ["en"],
+      "dependentRequired": {"ruOccurrence":["ru"]},
+      "additionalProperties": false
+    },
     "example": {
       "type": "object",
       "properties": {
@@ -185,6 +197,12 @@
         "source": {"$ref":"#/$defs/source"},
         "occurrence": {"type":"integer","minimum":1},
         "ruOccurrence": {"type":"integer","minimum":1},
+        "markup": {
+          "oneOf": [
+            {"$ref":"#/$defs/exampleMark"},
+            {"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/exampleMark"}}
+          ]
+        },
         "bindings": {
           "type": "object",
           "propertyNames": {"$ref":"#/$defs/id"},
@@ -204,6 +222,7 @@
       },
       "required": ["id","meaningId","en"],
       "anyOf": [{"required":["source"]},{"required":["ru"]}],
+      "not": {"required":["source","markup"]},
       "additionalProperties": false
     },
     "direction": {
